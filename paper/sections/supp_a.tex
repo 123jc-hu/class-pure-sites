@@ -66,7 +66,7 @@ Parts (a)--(c) also hold for class-pure designs.
 \[
 \mathbb{E}\Big[\Big(\sum_qc_q(u_q-m_u)\Big)^{\!\top}Q\big((u_s-m_u)-(u_r-m_u)\big)\Big]=(c_s-c_r)\operatorname{tr}(Q\Sigma_u),
 \]
-which proves (a). Part (b) uses $c_s-c_r=-2\alpha=-\sqrt{2L/k}$ for a case from a control site and a control from a case site; in the two-way design this requires $b\le m$. Part (c) is $s=r$. For (d), $\tilde\Delta=\Delta+H^{-1}\sum_{s:a_st_s>0}h_s(\bar\varepsilon_{sA}-\bar\varepsilon_{sT})$ contains no site term, so only $\Delta^\top Q\Delta$ remains. These are statements about the mean score gap of linear scorers with a fixed $Q$; equal mean gaps do not imply equal AUCs, and the proposition says nothing about the AUC of regularized logistic regression or about how its penalty is selected.
+which proves (a). Part (b) uses $c_s-c_r=-2\alpha=-\sqrt{2L/k}$ for a case from a control site and a control from a case site; in the two-way design this requires $b\le m$. Part (c) is $s=r$. For (d), $\tilde\Delta=\Delta+H^{-1}\sum_{s:a_st_s>0}h_s(\bar\varepsilon_{sA}-\bar\varepsilon_{sT})$ contains no site term, so only $\Delta^\top Q\Delta$ remains. The proposition concerns the mean score gap of linear scorers with a fixed $Q$; equal mean gaps do not imply equal AUCs, and it says nothing about the AUC of regularized logistic regression or about how its penalty is selected.
 
 \subsection{Within-site and cross-site targets}
 
@@ -85,7 +85,7 @@ where $\mathrm{AUC}_W$ ranks a case and a control from the same new site and $\m
 
 \subsection{Site-invariant representations under class-pure training}
 
-Suppose every training site is class-pure, $Y=\gamma(S)$, and a representation $Z$ satisfies $P(Z\in A\mid S=s)=R(A)$ for all sites $s$ and measurable sets $A$. Then $P(Z\in A\mid Y=y)=\sum_{s:\gamma_s=y}R(A)P(S=s\mid Y=y)=R(A)$, so $Z$ is independent of $Y$, and any score computed from $Z$ alone has AUC $0.5$ on the training distribution. The argument needs exact marginal invariance, class-pure sites only, and scores that use $Z$ only; training with a finite adversarial weight guarantees none of these. It is a special case of the conflict between marginal alignment and label shift~\cite{zhao2019}.
+Suppose every training site is class-pure, $Y=\gamma(S)$, and a representation $Z$ satisfies $P(Z\in A\mid S=s)=R(A)$ for all sites $s$ and measurable sets $A$. Then $P(Z\in A\mid Y=y)=\sum_{s:\gamma_s=y}R(A)P(S=s\mid Y=y)=R(A)$, so $Z$ is independent of $Y$, and any score computed from $Z$ alone has AUC $0.5$ on the training distribution. The argument needs exact marginal invariance, class-pure sites only, and scores that use $Z$ only; training with a finite adversarial weight guarantees none of these. This result is a special case of the conflict between marginal alignment and label shift~\cite{zhao2019}.
 
 \subsection{Monte Carlo check}
 
