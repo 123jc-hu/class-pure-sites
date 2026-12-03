@@ -63,7 +63,7 @@ def L_panel(ax, fs=None):
             ax.scatter(L, auc, s=28, marker=shape[name], zorder=3, linewidths=0.7, facecolor=DESIGN[design],
                        edgecolor='white')
     ax.set_xlabel('Design coefficient $L$ (computed before training)')
-    ax.set_ylabel('Reverse-set AUC of pooled model C0\n(lower = stronger site shortcut)')
+    ax.set_ylabel('$\\mathrm{AUC}_R$ of the pooled model')
     ax.set_xlim(-0.06, 2.08)
     ax.set_ylim(0, 0.75)
     h1 = [Line2D([], [], ls='', marker=shape[n], color=INK2, mec='white', ms=5.5,
@@ -112,9 +112,9 @@ def fig3():
                                 textcoords='offset points', ha=ha, fontsize=6, color=INK2)
             ax.set_title(f"$k={k}$, {'one-way' if d == 'oneway' else 'two-way'} bridging", loc='left')
             if i == 1:
-                ax.set_xlabel('Reverse-set AUC (higher = less site shortcut)')
+                ax.set_xlabel('$\\mathrm{AUC}_R$')
             if j == 0:
-                ax.set_ylabel('Within-site AUC on new sites')
+                ax.set_ylabel('$\\mathrm{AUC}_W$')
     axes[0, 0].set_xlim(0.05, 0.72)
     axes[0, 0].set_ylim(0.54, 0.665)
     hs = [Line2D([], [], color=STD, lw=1.6, marker='o', ms=4, mec='white', label='C0: pooled logistic regression'),
@@ -201,12 +201,12 @@ def fig_problem():
     chance(ax)
     ax.set_xticks(range(4), [str(k) for k in ks])
     ax.set_xlabel('Class-pure sites per class $k$')
-    ax.set_ylabel('Within-site AUC on new sites')
+    ax.set_ylabel('$\\mathrm{AUC}_W$')
     ax.set_ylim(0.24, 0.86)
     ax.legend(handles=[Line2D([], [], color=STD, lw=1.4, marker='o', ms=4.5, mec='white', label='P: class-pure'),
                        Line2D([], [], color=REF, lw=1.4, marker='o', ms=4.5, mec='white', label='M: mixed sites')],
               loc='lower left', frameon=False, fontsize=6.3, handlelength=1.8, borderaxespad=0.1)
-    title(ax, 'a  Class purity costs accuracy')
+    title(ax, 'a  Effect of class purity on $\\mathrm{AUC}_W$')
 
     ax = axes[1]
     ax.axhspan(0, 0.5, color=TINT, zorder=0)
@@ -225,9 +225,9 @@ def fig_problem():
     ax.text(3.45, 0.025, 'model ranks by site', ha='right', fontsize=6.3, color=INK2)
     ax.set_xticks(range(4), [str(k) for k in ks])
     ax.set_xlabel('Class-pure sites per class $k$')
-    ax.set_ylabel('Reverse-set AUC of P')
+    ax.set_ylabel('$\\mathrm{AUC}_R$ of P')
     ax.set_ylim(0, 1)
-    title(ax, 'b  and teaches a site shortcut')
+    title(ax, 'b  Site reliance of P')
 
     ax = axes[2]
     ax.axhspan(0, 0.5, color=TINT, zorder=0)
@@ -248,10 +248,10 @@ def fig_problem():
     chance(ax)
     ax.set_xticks(range(3), [str(n) for n in ns])
     ax.set_xlim(-0.3, 3.3)
-    ax.set_xlabel('Training subjects per class $n$ ($k=2$)')
+    ax.set_xlabel('Participants per class $n$')
     ax.set_ylabel('AUC')
     ax.set_ylim(0, 1)
-    title(ax, 'c  More subjects keep the shortcut')
+    title(ax, 'c  Effect of $n$ at $k=2$')
     fig.tight_layout(pad=0.4, w_pad=1.2)
     fig.savefig(OUT / 'fig_problem.pdf', bbox_inches='tight', pad_inches=0.03)
     plt.close(fig)
@@ -292,7 +292,7 @@ def fig_anatomy():
         ('b  Two-way bridging, pooled (C0)', 'C0', ranks_by_job(
             'T13B/reference_predictions.csv', lambda r: r['feature'] == 'CC200' and r['method'] == 'C0' and r['k'] == '2'
             and r['b'] == '5' and r['direction'] == 'twoway', 'score')),
-        ('c  Two-way bridging, within-site (L3)', 'L3', ranks_by_job(
+        ('c  Two-way bridging, L3', 'L3', ranks_by_job(
             'T13B/reference_predictions.csv', lambda r: r['feature'] == 'CC200' and r['method'] == 'L3' and r['k'] == '2'
             and r['b'] == '5' and r['direction'] == 'twoway', 'score')),
     ]
@@ -321,7 +321,7 @@ def fig_anatomy():
         ax.set_ylim(-0.1, 4.0)
         ax.set_xticks([0, 0.5, 1], ['0', '0.5', '1'])
         ax.spines['left'].set_visible(False)
-        ax.set_xlabel(f'within-site AUC {tab[(key, False)]:.3f}, reverse-set AUC {tab[(key, True)]:.2f}',
+        ax.set_xlabel(f'$\\mathrm{{AUC}}_W$ {tab[(key, False)]:.3f}, $\\mathrm{{AUC}}_R$ {tab[(key, True)]:.2f}',
                       fontsize=6.6, color=INK2, labelpad=3)
         title(ax, ttl)
     fig.supxlabel('Relative score rank within each model, not a probability (0 = most control-like, 1 = most case-like; 50 repeats pooled)',
@@ -338,7 +338,7 @@ def fig_evaluation():
         est[(r['method'], int(r['k']))][0].append(f(r['within_site_AUC']))
         est[(r['method'], int(r['k']))][1].append(f(r['estimate']))
     fig = plt.figure(figsize=(7.2, 4.9))
-    gs = fig.add_gridspec(2, 3, height_ratios=[1, 0.95], hspace=0.55, wspace=0.32)
+    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.3], hspace=0.5, wspace=0.32)
     for i, k in enumerate((2, 4, 6)):
         ax = fig.add_subplot(gs[0, i])
         ax.plot([0.2, 1], [0.2, 1], color=INK2, lw=0.6, ls=(0, (3, 2)), zorder=1)
@@ -356,7 +356,7 @@ def fig_evaluation():
         ax.set_xlim(0.28, 0.82)
         ax.set_ylim(0.2, 1.03)
         ax.set_aspect('auto')
-        ax.set_xlabel('True within-site AUC on new sites')
+        ax.set_xlabel('$\\mathrm{AUC}_W$ on held-out sites')
         if i == 0:
             ax.set_ylabel('Estimate from training data')
         ax.text(0.8, 0.79, '$y=x$', fontsize=6.3, color=INK2, ha='right')
@@ -371,35 +371,48 @@ def fig_evaluation():
     t = {(r['analysis'], r['evaluation'], r['contrast']): f(r['mean_AUC'])
          for r in rows('T17A/stage2/natural_auc_table.csv')}
     did = {r['analysis']: r for r in rows('T17A/stage2/DiD_table.csv')}
+    wpit = []
     for an, lab, note in (('main', 'WashU (ADHD-200), controls only', 'pre-specified'),
                           ('pittsburgh', 'Pittsburgh (ADHD-200), 92 controls, 4 cases', 'secondary')):
         dd = [r for r in rows('T17A/stage2/DiD_table.csv') if r['analysis'] == an and r['quantity'] == 'DiD'][0]
-        nat.append((lab, t[(an, 'subject', 'target_TD')], t[(an, 'LOSO', 'target_TD')],
-                    t[(an, 'subject', 'mixed_TD')], t[(an, 'LOSO', 'mixed_TD')], f(dd['mean']), note))
+        wpit.append((lab, t[(an, 'subject', 'target_TD')], t[(an, 'LOSO', 'target_TD')],
+                     t[(an, 'subject', 'mixed_TD')], t[(an, 'LOSO', 'mixed_TD')], f(dd['mean']), note))
+    nat.append(wpit[0])
+    # SRPBS (T50): primary control-only targets, fixed by size before any result was computed
+    for task, target, lab in (('MDD', 'SWA', 'SWA (SRPBS, MDD comparison), controls only'),
+                              ('SZ', 'COI', 'COI (SRPBS, SZ comparison), controls only')):
+        u = {(r['evaluation'], r['contrast']): f(r['mean_AUC'])
+             for r in rows(f'T50/{task}/summary_natural_auc.csv') if r['analysis'] == 'main'}
+        dd = [r for r in rows(f'T50/{task}/summary_DiD.csv') if r['analysis'] == 'main' and r['quantity'] == 'DiD'][0]
+        nat.append((lab, u[('subject', 'target_HC')], u[('LOSO', 'target_HC')],
+                    u[('subject', 'mixed_HC')], u[('LOSO', 'mixed_HC')], f(dd['mean']), 'pre-specified'))
+    nat.append(wpit[1])
     ax.axvline(0.5, color=INK2, lw=0.6, ls=(0, (3, 2)), zorder=1)
     ax.grid(axis='x', color=GRID, lw=0.5, zorder=0)
     yt, yl = [], []
     for i, (lab, ts, tl, ms_, ml, dd, note) in enumerate(nat):
-        y = 2 - i
+        y = len(nat) - 1 - i
         for (s0, s1, col, dy, who) in ((ts, tl, STD, 0.14, 'class-pure collection'),
                                        (ms_, ml, REF, -0.14, 'mixed-site reference')):
             ax.annotate('', xy=(s1, y + dy), xytext=(s0, y + dy),
                         arrowprops=dict(arrowstyle='-|>', lw=1.3, color=col, shrinkA=3, shrinkB=3), zorder=3)
             mean_marker(ax, s0, y + dy, col, ms=6, hollow=True)
             mean_marker(ax, s1, y + dy, col, ms=6)
-        ax.text(0.99, y, f'DiD ${dd:+.2f}$\n({note})', fontsize=6.3, color=INK, va='center', ha='right')
+        ax.text(1.025, y, f'DiD ${dd:+.2f}$\n({note})', fontsize=6.3, color=INK, va='center', ha='left')
         yt.append(y)
         yl.append(lab)
     ax.set_yticks(yt, yl)
     ax.tick_params(axis='y', length=0)
-    ax.set_xlim(0.15, 1.0)
-    ax.set_ylim(-0.5, 2.5)
+    ax.set_xlim(0.15, 1.16)  # DiD labels sit in their own column right of AUC = 1
+    ax.set_xticks(np.arange(0.2, 1.01, 0.1))
+    ax.axvline(1.0, color=GRID, lw=0.8, zorder=0)
+    ax.set_ylim(-0.5, len(nat) - 0.5)
     ax.set_xlabel('AUC: subject-level cross-validation (open) → leave-one-site-out (filled)')
-    hs = [Line2D([], [], color=STD, lw=1.3, label='class-pure collection against mixed-site comparison group'),
+    hs = [Line2D([], [], color=STD, lw=1.3, label='target collection against mixed-site comparison group'),
           Line2D([], [], color=REF, lw=1.3, label='mixed-site subjects against the same comparison group')]
     ax.legend(handles=hs, loc='lower center', frameon=False, fontsize=6.3, ncol=2, bbox_to_anchor=(0.5, 1.0),
               borderaxespad=0.1)
-    ax.set_title('d  Real class-pure collections are overstated by 0.3 to 0.5 AUC', loc='left', fontweight='bold',
+    ax.set_title('d  Natural class-pure and near-class-pure collections', loc='left', fontweight='bold',
                  pad=16)
     fig.savefig(OUT / 'fig_evaluation.pdf', bbox_inches='tight', pad_inches=0.03)
     plt.close(fig)
@@ -436,8 +449,8 @@ def fig_pureonly():
     ]
     fig = plt.figure(figsize=(7.2, 2.8))
     gs = fig.add_gridspec(1, 4, width_ratios=[1.15, 1.15, 0.85, 0.85], wspace=0.55)
-    for j, (m, xl, ttl) in enumerate((('within', '$\\Delta$ within-site AUC', 'a  Change in test AUC'),
-                                       ('reverse', '$\\Delta$ reverse-set AUC', 'b  Change in shortcut'))):
+    for j, (m, xl, ttl) in enumerate((('within', '$\\Delta\\,\\mathrm{AUC}_W$', 'a  Change in $\\mathrm{AUC}_W$'),
+                                       ('reverse', '$\\Delta\\,\\mathrm{AUC}_R$', 'b  Change in $\\mathrm{AUC}_R$'))):
         ax = fig.add_subplot(gs[0, j])
         ax.axvline(0, color=INK2, lw=0.6, zorder=1)
         for i, (lab, dat, col) in enumerate(meths):
@@ -488,11 +501,11 @@ def fig_pureonly():
 def fig_bridging():
     """Cross-class bridges versus same-class additions, and even versus concentrated allocation."""
     cells = [(k, b, d) for b in (2, 5) for k in (2, 4) for d in ('oneway', 'twoway')]
-    fig, axs = plt.subplots(2, 2, figsize=(7.2, 5.9))
+    fig, axs = plt.subplots(2, 2, figsize=(7.2, 5.2))
     axes = axs.ravel()
-    for j, (mm, xl, ttl) in enumerate((('within_site_AUC', '$\\Delta$ within-site AUC',
-                                        'a  Is crossing needed? Test AUC'),
-                                       ('reverse_AUC', '$\\Delta$ reverse-set AUC', 'b  Is crossing needed? Shortcut'))):
+    for j, (mm, xl, ttl) in enumerate((('within_site_AUC', '$\\Delta\\,\\mathrm{AUC}_W$',
+                                        'a  C0 $-$ S0 in $\\mathrm{AUC}_W$'),
+                                       ('reverse_AUC', '$\\Delta\\,\\mathrm{AUC}_R$', 'b  C0 $-$ S0 in $\\mathrm{AUC}_R$'))):
         ax = axes[j]
         ax.axvline(0, color=INK2, lw=0.6, zorder=1)
         yl = []
@@ -525,13 +538,14 @@ def fig_bridging():
         yl.append(f"$k={k}$, {'one' if d == 'oneway' else 'two'}-way")
     ax.set_yticks([3, 2, 1, 0], yl)
     ax.tick_params(axis='y', length=0)
-    ax.set_xlabel('$\\Delta$ reverse-set AUC,\neven − concentrated allocation')
+    ax.set_xlabel('$\\Delta\\,\\mathrm{AUC}_R$,\neven − concentrated allocation')
     ax.legend(handles=[Line2D([], [], ls='', marker='o', color=L3C, ms=5, label='CC200'),
                        Line2D([], [], ls='', marker='s', color=L3C, ms=5, label='Harvard-Oxford')],
-              loc='upper center', bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False, fontsize=6.3, handletextpad=0.2)
-    title(ax, 'c  How to spend a budget? Spread evenly')
+              loc='center left', bbox_to_anchor=(0.0, 0.5), ncol=2, frameon=True, facecolor='white', edgecolor='none',
+              framealpha=1, fontsize=6.3, handletextpad=0.2)
+    title(ax, 'c  Allocation of the bridging budget')
     L_panel(axes[3])
-    title(axes[3], 'd  Does $L$ rank designs before training?')
+    title(axes[3], 'd  Design coefficient and $\\mathrm{AUC}_R$')
     fig.tight_layout(pad=0.4, w_pad=1.0, h_pad=1.6)
     fig.savefig(OUT / 'fig_bridging.pdf', bbox_inches='tight', pad_inches=0.03)
     plt.close(fig)
@@ -548,10 +562,10 @@ def fig_lambda():
     lamcol = LinearSegmentedColormap.from_list('lam', [L3C, '#c3c2bd', STD])  # diverging: L3 blue -> C0 red
     styles = {(2, 'oneway'): (REF, '-'), (2, 'twoway'): (INK2, '-'),
               (4, 'oneway'): (REF, (0, (3, 1.5))), (4, 'twoway'): (INK2, (0, (3, 1.5)))}
-    for j, (metric, yl, ttl, lim) in enumerate((('reverse_AUC', 'Reverse-set AUC', 'a  A cliff at $\\lambda=0$',
+    for j, (metric, yl, ttl, lim) in enumerate((('reverse_AUC', '$\\mathrm{AUC}_R$', 'a  $\\mathrm{AUC}_R$ against $\\lambda$',
                                                 (0.15, 0.72)),
-                                               ('within_site_AUC', 'Within-site AUC on new sites',
-                                                'b  for little gain in test AUC', (0.57, 0.65)))):
+                                               ('within_site_AUC', '$\\mathrm{AUC}_W$',
+                                                'b  $\\mathrm{AUC}_W$ against $\\lambda$', (0.57, 0.65)))):
         ax = axes[j]
         if metric == 'reverse_AUC':
             chance(ax)
@@ -586,7 +600,7 @@ def fig_lambda():
     ax.set_ylabel('Repeats (%)')
     ax.grid(axis='y', color=GRID, lw=0.5, zorder=0)
     ax.legend(title='inner-fold criterion', title_fontsize=6.3, loc='upper right', frameon=False, fontsize=6.3)
-    title(ax, 'c  Tuning often misses $\\lambda=0$')
+    title(ax, 'c  Selected $\\lambda$')
     fig.tight_layout(pad=0.4, w_pad=1.0)
     fig.savefig(OUT / 'fig_lambda.pdf')
     plt.close(fig)
@@ -622,7 +636,7 @@ def fig_replication():
         ax.set_ylabel(f'{cohort}\nAUC')
         if row == 0:
             ax.legend(loc='upper right', frameon=False, fontsize=6, handlelength=2.0, borderaxespad=0.1)
-        title(ax, f"{'ad'[row]}  Cost and shortcut")
+        title(ax, f"{'ad'[row]}  Cost of class purity")
         ax = axes[row, 1]
         ax.plot([0.2, 1], [0.2, 1], color=INK2, lw=0.6, ls=(0, (3, 2)), zorder=1)
         ax.grid(color=GRID, lw=0.5, zorder=0)
@@ -635,9 +649,9 @@ def fig_replication():
                 y = np.array([f(r['estimate']) for r in pe])
                 ax.scatter(x, y, s=8, color=col, alpha=0.4, lw=0, marker=mk, zorder=2)
                 mean_marker(ax, x.mean(), y.mean(), col, ms=6.5, marker=mk)
-        ax.set_xlim(0.2, 0.9)
-        ax.set_ylim(0.2, 1.03)
-        ax.set_xlabel('True within-site AUC on new sites')
+        ax.set_xlim(0.2, 1.0)  # with y from 0, leaves the lower right free for the legend
+        ax.set_ylim(0.0, 1.03)
+        ax.set_xlabel('$\\mathrm{AUC}_W$ on held-out sites')
         ax.set_ylabel('Estimate from training data')
         hs = [Line2D([], [], ls='', marker='o', color=STD, ms=5, label='subject-level CV')]
         if row == 0:
@@ -647,7 +661,7 @@ def fig_replication():
         else:
             hs.append(Line2D([], [], ls='', marker='D', color=INK2, mfc='none', ms=5, label='$k=1$ (LSPO n.a.)'))
         ax.legend(handles=hs, loc='lower right', frameon=False, fontsize=6, handletextpad=0.2, borderaxespad=0.1)
-        title(ax, f"{'be'[row]}  Subject-level CV overstates")
+        title(ax, f"{'be'[row]}  Bias of evaluation protocols")
         ax = axes[row, 2]
         chance(ax, axis='x')
         cells = sorted({(k, b, d) for (m, k, b, d, rev) in rm if m == 'L3'})
@@ -665,8 +679,8 @@ def fig_replication():
         ax.tick_params(axis='y', length=0, labelsize=6.3)
         ax.set_xlim(0, 0.8)
         ax.set_ylim(-0.6, len(cells) - 0.4)
-        ax.set_xlabel('Reverse-set AUC: C0 (red) → L3 (blue)')
-        title(ax, f"{'cf'[row]}  L3 lifts the reverse set")
+        ax.set_xlabel('$\\mathrm{AUC}_R$: C0 (red) → L3 (blue)')
+        title(ax, f"{'cf'[row]}  $\\mathrm{{AUC}}_R$ of C0 and L3")
     fig.tight_layout(pad=0.4, h_pad=1.2, w_pad=0.8)
     fig.savefig(OUT / 'fig_replication.pdf')
     plt.close(fig)
@@ -699,7 +713,7 @@ def fig_sitecode():
               [Line2D([], [], ls='', marker='o', ms=4, color=INK, alpha=0.5, label='permuted site labels'),
                Line2D([], [], color=INK, lw=0.9, ls=(0, (3, 2)), label='chance, 1/S')],
               loc='upper left', frameon=False, fontsize=6.2, ncol=2, handletextpad=0.3, columnspacing=0.8)
-    title(ax, 'a  Sites are easy to identify')
+    title(ax, 'a  Site identification')
     ax = fig.add_subplot(gs[0, 1])
     a2 = defaultdict(lambda: defaultdict(list))
     for r in rows('T18/part1/A2_repeat_metrics.csv'):
@@ -723,7 +737,7 @@ def fig_sitecode():
     ax.legend(handles=[Line2D([], [], ls='', marker='o', ms=5, color=c, mec='white', label=l)
                        for *_, l, c in series], loc='lower left', frameon=False, fontsize=6.2, ncol=2,
               handletextpad=0.2, columnspacing=0.8)
-    title(ax, 'b  and the pooled score encodes them')
+    title(ax, 'b  Site information in the diagnostic score')
     fig.savefig(OUT / 'fig_sitecode.pdf', bbox_inches='tight', pad_inches=0.03)
     plt.close(fig)
 
@@ -739,8 +753,8 @@ def fig_sameinst():
     designs = [('P_cross', 'cases and controls\nfrom different institutions', STD),
                ('P_same', 'cases and controls from two\ncollections of one institution', L3C),
                ('M_same', 'both classes in\nevery collection', REF)]
-    for j, (rev, yl, ttl) in enumerate(((False, 'Within-site AUC on new sites', 'a  Test AUC'),
-                                       (True, 'Reverse-set AUC', 'b  Shortcut'))):
+    for j, (rev, yl, ttl) in enumerate(((False, '$\\mathrm{AUC}_W$', 'a  $\\mathrm{AUC}_W$'),
+                                       (True, '$\\mathrm{AUC}_R$', 'b  $\\mathrm{AUC}_R$'))):
         ax = fig.add_subplot(gs[0, j])
         if rev:
             ax.axhspan(0, 0.5, color=TINT, zorder=0)
@@ -771,13 +785,14 @@ def fig_sameinst():
     ax.plot(x, y, color=REF, lw=0.8, zorder=2)
     for r, xi, yi in zip(pts, x, y):
         mean_marker(ax, xi, yi, L3C, ms=7)
-        ax.annotate(r['site'], (xi, yi), xytext=(-6, 6), textcoords='offset points', fontsize=6.5, color=INK,
-                    ha='right')
+        right = r['site'] == 'UCLA'  # leftmost point; a label to its left would touch the y-axis
+        ax.annotate(r['site'], (xi, yi), xytext=(6 if right else -6, 6), textcoords='offset points', fontsize=6.5,
+                    color=INK, ha='left' if right else 'right')
     ax.set_xlim(0.45, 1.02)
     ax.set_ylim(0.15, 0.8)
     ax.set_xlabel('AUC for telling the two collections apart')
-    ax.set_ylabel('Reverse-set AUC (same institution)')
-    title(ax, 'c  The more distinct, the worse')
+    ax.set_ylabel('$\\mathrm{AUC}_R$ (same institution)')
+    title(ax, 'c  Similarity of the paired collections')
     fig.savefig(OUT / 'fig_sameinst.pdf', bbox_inches='tight', pad_inches=0.03)
     plt.close(fig)
 
@@ -800,8 +815,8 @@ def fig_published():
     conds = [('B0', 'real', STD, -0.24, False), ('B0', 'pool', REF, 0.0, True), ('C0', 'real', L3C, 0.24, False)]
     fig = plt.figure(figsize=(7.2, 5.1))
     gs = fig.add_gridspec(2, 2, hspace=0.62, wspace=0.3)
-    panels = [(gs[0, 0], 2, True, 'a  Shortcut, $k=2$'), (gs[0, 1], 4, True, 'b  Shortcut, $k=4$'),
-              (gs[1, 0], 2, False, 'c  Test AUC on new sites, $k=2$')]
+    panels = [(gs[0, 0], 2, True, 'a  $\\mathrm{AUC}_R$, $k=2$'), (gs[0, 1], 4, True, 'b  $\\mathrm{AUC}_R$, $k=4$'),
+              (gs[1, 0], 2, False, 'c  $\\mathrm{AUC}_W$, $k=2$')]
     for spec, k, rev, ttl in panels:
         ax = fig.add_subplot(spec)
         if rev:
@@ -823,7 +838,7 @@ def fig_published():
         ax.set_xlim(-0.5, 2.5)
         ax.set_ylim((0, 1) if rev else (0.35, 0.8))
         ax.set_yticks(np.arange(0, 1.01, 0.2) if rev else np.arange(0.4, 0.71, 0.1))
-        ax.set_ylabel('Reverse-set AUC' if rev else 'Within-site AUC on new sites')
+        ax.set_ylabel('$\\mathrm{AUC}_R$' if rev else '$\\mathrm{AUC}_W$')
         title(ax, ttl)
     ax = fig.add_subplot(gs[1, 1])
     chance(ax)
@@ -843,7 +858,7 @@ def fig_published():
     ax.set_ylim(0, 1.12)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_ylabel('AUC (class-pure B0, $k=2$)')
-    title(ax, 'd  Subject-level CV vs. new sites')
+    title(ax, 'd  Subject-level CV and $\\mathrm{AUC}_W$')
     h = [Line2D([], [], marker='o', ls='', color=STD, mec='white', ms=6.5, label='class-pure B0, reverse set not in training pool'),
          Line2D([], [], marker='o', ls='', color=REF, mfc='white', mew=1.2, ms=6.5,
                 label='class-pure B0, reverse set in the unlabeled pool (original transductive setting)'),
@@ -852,7 +867,7 @@ def fig_published():
     fig.legend(handles=h, loc='upper center', bbox_to_anchor=(0.5, 0.995), ncol=2, frameon=False, fontsize=6.6,
                handletextpad=0.3, columnspacing=1.2)
     h2 = [Line2D([], [], marker='o', ls='', color=STD, mec='white', ms=6.5, label='subject-level 5-fold CV'),
-          Line2D([], [], marker='o', ls='', color=L3C, mec='white', ms=6.5, label='within-site AUC on new sites')]
+          Line2D([], [], marker='o', ls='', color=L3C, mec='white', ms=6.5, label=r'$\mathrm{AUC}_W$')]
     ax.legend(handles=h2, loc='lower left', frameon=False, fontsize=6.3, handletextpad=0.2)
     fig.subplots_adjust(top=0.87)
     fig.savefig(OUT / 'fig_published.pdf', bbox_inches='tight', pad_inches=0.03)
@@ -870,8 +885,8 @@ def fig_partial():
              ('CB', DESIGN['pure'], 'D', '-', 'ComBat'), ('L3', L3C, 'o', '-', 'L3'),
              ('L1', BLUE_RAMP['oneway'], '^', (0, (3, 1.5)), 'L1 (site intercepts)'))
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.35))
-    for ax, metric, ttl in ((axes[0], 'reverse_auc', 'a  Reverse-set AUC'),
-                            (axes[1], 'test_auc', 'b  Within-site AUC on new sites')):
+    for ax, metric, ttl in ((axes[0], 'reverse_auc', 'a  $\\mathrm{AUC}_R$'),
+                            (axes[1], 'test_auc', 'b  $\\mathrm{AUC}_W$')):
         ax.grid(color=GRID, lw=0.5, zorder=0)
         if metric == 'reverse_auc':
             ax.axhspan(0, 0.5, color=TINT, zorder=0, lw=0)
@@ -899,10 +914,10 @@ def fig_partial():
     ax.legend(loc='upper left', frameon=False, fontsize=6.3, handlelength=1.6, borderaxespad=0.2)
     title(ax, 'c  Error of training-data estimates')
     for ax in axes:
-        ax.set_xticks(x, ['0', '0.04', '0.16', '0.36', '0.64', '1'])
-        ax.set_xlabel(r'$L/L_{\mathrm{pure}}$')
+        ax.set_xticks(x, ['0', '0.1', '0.2', '0.3', '0.4', '0.5'])  # delta is equally spaced; L/L_pure = 4 delta^2 is not
+        ax.set_xlabel(r'$\delta$  ($L/L_{\mathrm{pure}}=4\delta^2$)')
     axes[0].set_ylabel('AUC')
-    axes[2].set_ylabel('Estimate $-$ AUC on new sites')
+    axes[2].set_ylabel('Estimate $-$ $\\mathrm{AUC}_W$')
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc='upper center', ncol=5, frameon=False, bbox_to_anchor=(0.36, 1.13), fontsize=6.5,
                handlelength=1.8, columnspacing=1.2)
@@ -911,10 +926,77 @@ def fig_partial():
     plt.close(fig)
 
 
+
+def fig_within():
+    """L3 - C0 in both endpoints, paired within repeats, for every bridged cohort and configuration."""
+    import pandas as pd
+    srcs = [('ABIDE-I', 'T13B/paired_repeat_differences.csv', (2, 4)), ('ABIDE-II', 'T14B/stage2/paired_repeat_differences.csv', (2, 4)),
+            ('ADHD-200', 'T17A/stage2/paired_repeat_differences.csv', (1,)), ('SRPBS MDD', 'T50/MDD/paired_repeat_differences.csv', (1,)),
+            ('SRPBS SZ', 'T50/SZ/paired_repeat_differences.csv', (1,))]
+    configs = [('twoway', 5), ('twoway', 2), ('oneway', 5), ('oneway', 2)]
+    rows, groups = [], []
+    for name, path, ks in srcs:
+        d = pd.read_csv(ROOT / 'outputs' / path)
+        d = d[d.contrast.eq('L3-C0') & (d.feature.eq('CC200') if 'feature' in d else True)]
+        for k in ks:
+            start = len(rows)
+            for direction, b in configs:
+                cell = d[d.k.eq(k) & d.b.eq(b) & d.direction.eq(direction)]
+                r, w = (cell[cell.metric.eq(m)].difference.to_numpy() for m in ('reverse_AUC', 'within_site_AUC'))
+                # pre-specified E1/E2 and R4: reverse-set criterion at b = 5 (both directions), within-site tolerance
+                # at two-way b = 5; ABIDE-II only at k = 2 (T14B)
+                pre = b == 5 and not (name == 'ABIDE-II' and k == 4)
+                rows.append(dict(label=f"{'two' if direction == 'twoway' else 'one'}-way, $b={b}$",
+                                 r_pre=pre, w_pre=pre and direction == 'twoway', r=r, w=w, n=len(r)))
+            groups.append((f'{name}, $k={k}$', start, len(rows) - 1))
+    n = len(rows)
+    ys, heads = [], []
+    y = 0.0
+    for g, (_, a, b_) in enumerate(groups):
+        heads.append(y); y += 0.95  # header line of the group
+        for i in range(a, b_ + 1):
+            ys.append(y); y += 1
+        y += 0.35
+    ys = np.array(ys)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 4.9), sharey=True, gridspec_kw=dict(wspace=0.08))
+    for ax, key, ttl, xl, lim in ((axes[0], 'r', 'a  Site-reversal AUC', '$\\Delta\\,\\mathrm{AUC}_R$, L3 $-$ C0', (-0.3, 0.92)),
+                                  (axes[1], 'w', 'b  Within-site AUC on held-out sites', '$\\Delta\\,\\mathrm{AUC}_W$, L3 $-$ C0', (-0.25, 0.12))):
+        ax.axvline(0, color=INK2, lw=0.7)
+        if key == 'w':
+            ax.axvline(-0.01, color=STD, lw=0.7, ls=(0, (3, 2)))
+            ax.text(-0.013, -0.6, 'tolerance $-0.01$ (two-way, $b=5$)', fontsize=6, color=STD, ha='right', va='center')
+        for y0, row in zip(ys, rows):
+            v = row[key]
+            lo, hi = np.percentile(v, [2.5, 97.5])
+            pre = row[key + '_pre']
+            ax.plot([lo, hi], [y0, y0], color=L3C, lw=0.9 if pre else 0.6, alpha=0.9 if pre else 0.55)
+            mean_marker(ax, v.mean(), y0, L3C, ms=5.5 if pre else 4.5, hollow=not pre)
+        for g, (_, a, b_) in enumerate(groups):
+            if g % 2 == 0:
+                ax.axhspan(heads[g] - 0.5, ys[b_] + 0.5, color='#f3f2ef', zorder=0, lw=0)
+        ax.set_xlim(*lim)
+        ax.set_ylim(ys[-1] + 0.8, -1.2)
+        ax.set_xlabel(xl)
+        ax.set_title(ttl, loc='left', fontweight='bold')
+        ax.grid(axis='x', color=GRID, lw=0.5, zorder=0)
+        ax.tick_params(axis='y', length=0)
+        ax.spines['left'].set_visible(False)
+    axes[0].set_yticks(ys, [r['label'] for r in rows], fontsize=6.3)
+    for (lab, a, b_), h in zip(groups, heads):
+        axes[0].text(-0.02, h, lab, transform=axes[0].get_yaxis_transform(), fontsize=6.8,
+                     fontweight='bold', ha='right', va='center')
+    hs = [Line2D([], [], marker='o', ls='', color=L3C, mec='white', ms=5.5, label='cell with a pre-specified criterion on this measure'),
+          Line2D([], [], marker='o', ls='', color=L3C, mfc='white', ms=4.5, label='other bridging configurations'),
+          Line2D([], [], color=L3C, lw=0.9, label='2.5th to 97.5th percentile over repeats')]
+    fig.legend(handles=hs, loc='lower center', ncol=3, frameon=False, fontsize=6.5, bbox_to_anchor=(0.55, -0.005))
+    fig.subplots_adjust(left=0.15, right=0.98, top=0.94, bottom=0.13)
+    fig.savefig(OUT / 'fig_within.pdf')
+    plt.close(fig)
+
 if __name__ == '__main__':
     import sys
     OUT.mkdir(parents=True, exist_ok=True)
     todo = sys.argv[1:] or ['fig2', 'fig3', 'fig_problem', 'fig_anatomy', 'fig_evaluation', 'fig_pureonly',
-                            'fig_bridging', 'fig_lambda', 'fig_replication', 'fig_sitecode', 'fig_sameinst', 'fig_published', 'fig_partial']
+                            'fig_bridging', 'fig_within', 'fig_lambda', 'fig_replication', 'fig_sitecode', 'fig_sameinst', 'fig_published', 'fig_partial']
     for name in todo:
         globals()[name]()

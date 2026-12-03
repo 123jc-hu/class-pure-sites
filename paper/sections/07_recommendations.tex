@@ -1,30 +1,28 @@
-% Section 7 -- Practical recommendations (added 2026-11-24 at the user's request: what readers should do with their own data).
-\section{Practical recommendations}\label{sec:recommendations}
+% Section 7 -- Implications (revised 2026-12-02).
+\section{Implications for study design and evaluation}\label{sec:recommendations}
 
-Table~\ref{tab:recommend} turns the results into recommendations for three situations.
+Based on these findings, Table~\ref{tab:recommend} summarizes recommendations for three common data scenarios.
 
 \begin{table}[tbp]
 \centering
-\caption{What to do with class-pure sites. In every study, also report the table of subjects by site and diagnosis and site-level performance, and the reverse-set AUC when held-out participants of the opposite diagnosis are available (Section~\ref{sec:eval}).}
+\caption{Recommendations for multi-site data with class-pure sites. In every scenario, report the table of participants by site and diagnosis, site-level performance and, when held-back participants of the opposite diagnosis are available, $\mathrm{AUC}_R$.}
 \label{tab:recommend}
 \makebox[\linewidth][c]{\begin{minipage}{15cm}\centering
 \begin{tabular}{>{\raggedright}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.74\linewidth}}
 \toprule
-Situation & What to do\\
+Scenario & Recommendation\\
 \midrule
 Planning a new multi-site study &
-$\bullet$ Compute $L$ (Eq.~\ref{eq:L}) from the planned subjects per site and diagnosis; among feasible and otherwise comparable plans, prefer the smallest $L$ (Sections~\ref{sec:prop2} and~\ref{sec:res-bridge}).\newline
-$\bullet$ Recruit participants of the missing diagnosis at every class-pure site, in both directions, evenly, and like the site's other participants (Corollary~\ref{cor:alloc}, Section~\ref{sec:design}). In ABIDE-I, two per site kept the reverse-set AUC of L3 above chance; pooled training reached chance only when bridges made up a third of each site (Section~\ref{sec:res-within}).\\
+$\bullet$ Compute $L$ from the planned participants per site and diagnosis and prefer the smallest feasible $L$ (Sections~\ref{sec:prop2} and~\ref{sec:res-bridge}).\newline
+$\bullet$ Recruit participants of the missing diagnosis at every class-pure site, using the site's usual recruitment and acquisition procedures, and allocate bridges evenly when the budget permits (Section~\ref{sec:design}).\\
 \addlinespace
-Existing data with class-pure sites, no bridges &
-$\bullet$ Evaluate by leave-site-pair-out, not subject-level cross-validation; this needs two or more sites per diagnosis, and independent mixed test sites are better when available (Sections~\ref{sec:eval} and~\ref{sec:res-eval}).\newline
+Existing data with class-pure sites and no bridges &
+$\bullet$ Evaluate on held-out sites, preferably independent mixed sites; leave-site-pair-out needs two or more sites per diagnosis and is imprecise for a single study (Sections~\ref{sec:eval} and~\ref{sec:res-eval}).\newline
 $\bullet$ Add sites rather than participants at the same sites (Section~\ref{sec:res-problem}).\newline
-$\bullet$ If a collection on the same scanner and protocol holds the missing diagnosis, pair the two; this helped when the two were alike (Supplementary Fig.~\ref{fig:sameinst}).\newline
-$\bullet$ The harmonization, reweighting and site-invariance methods we tested did not remove the shortcut (Section~\ref{sec:res-pureonly}); state that the claim assumes exchangeable sites (Proposition~\ref{prop:pure}).\\
+$\bullet$ State that diagnostic claims assume exchangeable sites; the harmonization, reweighting and site-invariance methods tested here did not remove the shortcut (Section~\ref{sec:res-pureonly}).\\
 \addlinespace
 Some sites hold both diagnoses &
-$\bullet$ If case proportions differ, compute $L/L_{\mathrm{pure}}$; in our experiment, at $0.04$ (case fractions $0.4$ and $0.6$) the pooled reverse-set AUC fell by $0.09$. Evaluate by leaving training sites out; train within sites rather than reweight or harmonize (Section~\ref{sec:res-partial}).\newline
-$\bullet$ With enough within-site pairs, train with L3; with few one-way bridges it can cost test AUC (Section~\ref{sec:res-within}).\\
+$\bullet$ Compute $L/L_{\mathrm{pure}}$, evaluate by leaving training sites out, and train within sites rather than reweight or harmonize; with few within-site pairs, weigh the cost of L3 in $\mathrm{AUC}_W$ against its gain in $\mathrm{AUC}_R$ (Sections~\ref{sec:res-within} and~\ref{sec:res-partial}).\\
 \bottomrule
 \end{tabular}
 \end{minipage}}

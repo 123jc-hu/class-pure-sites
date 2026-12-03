@@ -1,0 +1,5 @@
+method,k,truth,Pearson_r,repeats
+E_subj,1,within_site_AUC,-0.0701272562212332,63
+E_subj_pooled,1,within_site_AUC,-0.021778018595091146,63
+E_subj,1,pooled_AUC,-0.23479982244732334,63
+E_subj_pooled,1,pooled_AUC,-0.21427287104652104,63

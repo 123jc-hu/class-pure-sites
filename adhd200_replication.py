@@ -68,12 +68,12 @@ def natural_plans(t):
     return jobs
 
 
-def construction_plans(t):
+def construction_plans(t, *, site_pairs=None, repeats=60):
     pool = t.loc[t.construction_eligible]
-    pairs = list(permutations(sorted(pool.site.unique()),2))
+    pairs = list(permutations(sorted(pool.site.unique()),2)) if site_pairs is None else site_pairs
     primary = []
-    for r in range(60):
-        for job in a.repeat_design(pool,r,settings=[(1,20)],site_pair=pairs[r%20]):
+    for r in range(repeats):
+        for job in a.repeat_design(pool,r,settings=[(1,20)],site_pair=pairs[r%len(pairs)]):
             if job['arm']!='FD':
                 key = f"r{r}_{job['arm']}_k{job['k']}_n{job['n']}"
                 primary.append(job|dict(job_id=key,no_zero_roi=False))

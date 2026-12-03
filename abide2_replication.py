@@ -68,8 +68,8 @@ def append(name,f):
     with (OUT/name).open('a') as target:f.to_csv(target,index=False,header=target.tell()==0)
 
 
-def save(result):
-    name='estimation_predictions.csv' if result['done']['part']=='B' else 'predictions.csv';append(name,result['pred'][a.META+META+['reverse','outer_fold','score','probability','prediction']])
+def save(result, *, prediction_columns=a.META):
+    name='estimation_predictions.csv' if result['done']['part']=='B' else 'predictions.csv';append(name,result['pred'][prediction_columns+META+['reverse','outer_fold','score','probability','prediction']])
     columns=META+['C','selection_AUC','best_inner_AUC','seconds','n_train','n_test','n_reverse','fit_count','final_n_iter','warning_count','estimate_meanfold','estimate_pooled'];append('completed.csv',pd.DataFrame([result['done']]).reindex(columns=columns))
     columns=META+['inner_fold','outer_fold','C','AUC','inner_mean_AUC','inner_sd_AUC']+[f'fold{i}_AUC' for i in range(5)]+['role','n_actual_train','n_train','n_validation','validation_pairs','n_iter','n_fun','objective','gradient_max','success','message'];append('selection_fits.csv',result['diagnostics'].reindex(columns=columns))
     if len(result['folds']):append('estimation_folds.csv',result['folds'].reindex(columns=META+['outer_fold','AUC','n_train','n_validation','C','selection_AUC','final_n_iter']))

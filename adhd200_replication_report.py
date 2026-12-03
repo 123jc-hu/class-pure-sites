@@ -23,12 +23,12 @@ def summarize(frame,keys,column):
               range_high=lambda s:s.quantile(.975),repeats='count').reset_index()
 
 
-def verify(config,work,pred,done,t):
+def verify(config,work,pred,done,t, *, jobs=1314, repeats=60):
     assert config['stage']=='training_complete' and (OUT/'exit_code.txt').read_text().strip()=='0'
     for field in ('source_sha256','input_sha256'):
         for path,digest in config[field].items():
             assert d.digest(d.REPO/path)==digest,path
-    assert len(done)==len(work)==1314 and done.job_id.is_unique and set(done.job_id)==set(work)
+    assert len(done)==len(work)==jobs and done.job_id.is_unique and set(done.job_id)==set(work)
     assert np.isfinite(pred.score).all() and not pred.duplicated(['job_id','FILE_ID']).any()
     meta = t.set_index('FILE_ID')
     for key,f in pred.groupby('job_id'):
@@ -48,7 +48,7 @@ def verify(config,work,pred,done,t):
         if r.get('role')=='estimate_outer':
             outer[r['job_id'],r['fold']] = va
     estimates = pd.read_csv(OUT/'estimation_predictions.csv',dtype={'FILE_ID':str})
-    assert len(outer)==300 and not estimates.duplicated(['job_id','FILE_ID']).any()
+    assert len(outer)==5*repeats and not estimates.duplicated(['job_id','FILE_ID']).any()
     for key,f in estimates.groupby(['job_id','outer_fold']):
         assert set(f.FILE_ID)==outer[key]
     return dict(jobs=len(work),fits=int(done.fit_count.sum()),prediction_rows=len(pred),
@@ -110,7 +110,7 @@ def natural(pred,work):
     return auc,did_table
 
 
-def construction(pred,done,work):
+def construction(pred,done,work, *, repeats=60, n_test_sites=3):
     f = pred.loc[pred.part.ne('H')].copy()
     jobs = {key:w['job'] for key,w in work.items()}
     for c in ['n_pure','n_added','n_train','T12A_job_id']:
@@ -119,10 +119,10 @@ def construction(pred,done,work):
         f[c] = f.job_id.map(values)
     f['probability'] = f.score
     bridge.OUT = OUT
-    runs,main = bridge.method_metrics(f,repeats=None,n_test_sites=3)
+    runs,main = bridge.method_metrics(f,repeats=None,n_test_sites=n_test_sites)
     truth = runs.loc[runs.method.eq('P')].assign(method='B0')
     cv_report.OUT = OUT
-    estimates = cv_report.estimates(done.assign(estimate=done.estimate_pooled),truth,expected_rows=120)
+    estimates = cv_report.estimates(done.assign(estimate=done.estimate_pooled),truth,expected_rows=2*repeats)
     raw = []
     test = runs.loc[~runs.reverse&runs.method.isin(['M','P'])]
     for metric in bridge.METRICS:
@@ -150,7 +150,7 @@ def construction(pred,done,work):
                        on=['method']+CELL+['repeat'],validate='one_to_one')
     lt = leakage.groupby(['method']+CELL,as_index=False).agg(L=('L','mean'),
                            native_reverse_AUC=('pooled_AUC','mean'),repeats=('repeat','size'))
-    assert len(lt)==5 and lt.repeats.eq(60).all()
+    assert len(lt)==5 and lt.repeats.eq(repeats).all()
     lt.to_csv(OUT/'L_table.csv',index=False)
     feasible = pd.read_csv(OUT/'S0_feasibility.csv').groupby(CELL,as_index=False).feasible.agg(
         available='sum',total='size')
@@ -162,7 +162,7 @@ def construction(pred,done,work):
     return runs,main,pair,estimates,lt,feasible
 
 
-def criteria(did,pair,estimates,lt):
+def criteria(did,pair,estimates,lt, *, target='WashU'):
     rows = []
 
     def add(rule,cell,point,threshold,status,details=''):
@@ -173,7 +173,7 @@ def criteria(did,pair,estimates,lt):
         return pair.loc[pair.contrast.eq(contrast)&pair.b.eq(b)&pair.direction.eq(direction)&pair.metric.eq(metric)].iloc[0]
 
     h = did.loc[did.analysis.eq('main')&did.quantity.eq('DiD')].iloc[0]
-    add('H1','WashU DiD',h['mean'],.10,h['mean']>=.10,f'范围 [{h.range_low:.6f}, {h.range_high:.6f}]')
+    add('H1',f'{target} DiD',h['mean'],.10,h['mean']>=.10,f'范围 [{h.range_low:.6f}, {h.range_high:.6f}]')
     gap = delta('M-P',0,'none','within_site_AUC')['mean']
     add('R1','M−P 测试站点内 AUC',gap,.03,gap>=.03)
     add('R1','随 k 的代价与反向集趋势',np.nan,np.nan,'不可评估','仅 k=1')

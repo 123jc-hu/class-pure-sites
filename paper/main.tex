@@ -1,9 +1,8 @@
-% Paper A -- Pattern Recognition submission format (Guide for Authors, checked 2026-11-22):
+% Paper A, Pattern Recognition submission version.
 % single column, 10 pt Times, double spacing, margins 4.3/4.8/4.3/4.8 cm (T/R/B/L), 20-35 pages incl. refs.
 % Proofs and further results are in the separate supplement.tex (xr cross-references; compile main, supplement, main).
-\documentclass[preprint,10pt]{elsarticle}
+\documentclass[times, review, 10pt]{elsarticle}
 \usepackage[top=4.3cm,right=4.8cm,bottom=4.3cm,left=4.8cm]{geometry}
-\usepackage{times}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,array,longtable}
 % figures are drawn at 17 cm (PR full-page width) and may extend into the wide review margins
 \newcommand{\widefig}[1]{\makebox[\linewidth][c]{\includegraphics[width=17cm]{#1}}}
@@ -12,6 +11,7 @@
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \externaldocument[][nocite]{build/supplement}[Paper_A_supplement_EN.pdf]
 \linespread{1.667}% equals setspace's \doublespacing at 10 pt
+\AtBeginEnvironment{table}{\linespread{1}\selectfont}% tables single-spaced, as in published PR articles
 % let floats share pages with text instead of leaving half-empty float pages
 \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}\setcounter{topnumber}{2}\setcounter{totalnumber}{3}
 \newtheorem{proposition}{Proposition}
@@ -22,28 +22,29 @@
 \pdfsuppressptexinfo=-1% do not copy the producer metadata of included figure files
 \begin{document}
 \begin{frontmatter}
-\title{When the site predicts the diagnosis: evaluation, bridging and within-site training for multi-site neuroimaging classifiers}
+\title{When cases and controls come from different sites:\texorpdfstring{\\}{} evaluation and mitigation of site shortcuts\texorpdfstring{\\}{} in neuroimaging classifiers}
 \author[ee]{Jincheng Hu}
-\author[ee,klicn,hebei]{Ping Xie}
+\author[ee,klicn,hebei]{Ping Xie\corref{cor1}}
+\ead{pingx@ysu.edu.cn}
 \author[ee]{Jiaxin Li}
 \author[ee]{Sha Wang}
 \author[ee]{Mengchen Liu}
 \author[ee,klicn]{Guoqian Jiang\corref{cor1}}
 \ead{jiangguoqian@ysu.edu.cn}
-\cortext[cor1]{Corresponding author.}
+\cortext[cor1]{Corresponding authors.}
 \affiliation[ee]{organization={School of Electrical Engineering, Yanshan University}, city={Qinhuangdao}, postcode={066000}, country={China}}
 \affiliation[klicn]{organization={Key Laboratory of Intelligent Control and Neural Information Processing, Ministry of Education, Yanshan University}, city={Qinhuangdao}, postcode={066000}, country={China}}
 \affiliation[hebei]{organization={Hebei Key Laboratory of Intelligent Rehabilitation and Neuroregulation, Yanshan University}, city={Qinhuangdao}, postcode={066000}, country={China}}
 \begin{abstract}
-Diagnostic models for brain disorders are often trained on multi-site data. A clinical site often contributes a single diagnosis, for example patients from a clinic and controls from a university laboratory. In such class-pure data the site predicts the label, a shortcut that subject-level cross-validation misses. With an additive site-effect model, we show that class-pure data cannot separate diagnosis from site without an untestable assumption, and that adding subjects to the same sites does not reduce the site part of the error. We derive three rules: evaluate by holding out whole sites, recruit bridging participants of the missing diagnosis at each site, and train only on within-site patient and control pairs. We tested each rule with pre-specified criteria on three resting-state fMRI cohorts of autism and attention-deficit/hyperactivity disorder. Subject-level cross-validation overstated class-pure models by 0.37 to 0.46 in AUC, and two real class-pure collections lost about 0.30 more than mixed sites. Group-robust training and two published multi-site methods kept the shortcut or lost the signal. Bridges outperformed as many additions of each site's own diagnosis, and a design coefficient from the site-by-diagnosis table ranked designs by shortcut size before training (Spearman $\rho\le-0.97$). With two bridges per site, within-site training ranked left-out participants of the opposite diagnosis at the training sites above chance (AUC 0.59 to 0.62 in ABIDE-I), whereas pooled training reached chance only when bridges made up a third of each site; with every site bridged, its test AUC was within 0.01 of the pooled model.
+When diagnoses are associated with acquisition sites, classifiers can exploit site information and appear to generalize under subject-level cross-validation. In class-pure data, each training site contributes a single diagnosis. Under an additive site-effect model, such data identify the diagnostic effect only under an untestable assumption. A design coefficient computed from site-by-class counts scales the site-effect variance of the pooled case-control contrast. We propose a framework comprising evaluation on held-out sites, recruitment of bridging participants of the missing class and a logistic loss on within-site case-control pairs. We tested each component against pre-specified criteria on resting-state fMRI from four cohorts covering autism, attention-deficit/hyperactivity disorder, major depressive disorder and schizophrenia, using the within-site area under the ROC curve (AUC) at held-out sites as the reference. At one or two training sites per class, subject-level cross-validation overestimated this reference for class-pure models by 0.37 to 0.46 on average in five cohort-disorder comparisons. Adding participants of the missing class raised the site-reversal AUC, computed on held-back opposite-class participants at training sites, more than equal numbers of same-class additions. Higher design coefficients corresponded to lower site-reversal AUC. Within-site training kept the mean site-reversal AUC above 0.5 in every tested bridged design. With five two-way bridges per site, its within-site AUC was within 0.01 of pooled training in three cohorts and 0.014 to 0.017 lower in SRPBS; with two one-way bridges per site and one site per class, the cost reached 0.074. Unequal class proportions across sites produced a milder shortcut, which within-site training attenuated.
 \end{abstract}
 \begin{keyword}
-multi-site learning \sep shortcut learning \sep batch effects \sep study design \sep evaluation \sep autism
+multi-site learning \sep shortcut learning \sep batch effects \sep study design \sep evaluation \sep brain disorders
 \end{keyword}
 \end{frontmatter}
 
 \input{sections/01_intro}
-\begin{figure}[t]\centering\widefig{figures/fig1_designs.pdf}\caption{Training designs with $k=2$ sites per class. Each column is one site (Site 1 to Site 4), and each figure represents five subjects ($m=20$ subjects per site, $b=5$ bridges). (a) Each site contributes one class. (b) One-way bridging adds controls to the case sites. (c) Two-way bridging adds the missing class at every site. (d) Mixed sites with the same total size as the class-pure design in (a). Dashed boxes mark the reverse set, subjects of the opposite class held out at originally class-pure sites, which unlike bridges never enter training; the within-site AUC comes from separate mixed test sites; $L$ is the design coefficient of Eq.~(\ref{eq:L}). Bottom: the three steps of the framework (Section~\ref{sec:framework}).}\label{fig:overview}\end{figure}
+\begin{figure}[tbp]\centering\widefig{figures/fig1_designs.pdf}\caption{Training designs and one repeat of the constructed experiments. (a--d)~Designs with $k=2$ sites per class; each column is one site and each figure five participants ($m=20$, $b=5$). Dashed figures mark the reverse set, held back and never used for training; $L$ is the design coefficient of Eq.~(\ref{eq:L}). (e)~The final model scores the held-out test sites (grey squares) and the reverse set at the case-role and control-role sites (dashed circles), giving $\mathrm{AUC}_W$ and $\mathrm{AUC}_R$; internal validation refits the model in each fold of the training sites, and its difference from $\mathrm{AUC}_W$ is the bias of the internal estimate. In the deep extension, a frozen BrainNetCNN encoder replaces the connectivity features (Supplementary Section~\ref{app:deep}).}\label{fig:overview}\end{figure}
 \input{sections/02_related}
 \input{sections/03_theory}
 \input{sections/04_framework}
@@ -54,13 +55,13 @@ multi-site learning \sep shortcut learning \sep batch effects \sep study design 
 \input{sections/09_conclusions}
 
 \section*{CRediT authorship contribution statement}
-\textbf{Jincheng Hu:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Visualization, Writing -- original draft. \textbf{Ping Xie:} Conceptualization, Funding acquisition, Supervision, Writing -- review \& editing. \textbf{Jiaxin Li:} Data curation, Visualization, Writing -- review \& editing. \textbf{Sha Wang:} Data curation, Visualization, Writing -- review \& editing. \textbf{Mengchen Liu:} Data curation, Visualization, Writing -- review \& editing. \textbf{Guoqian Jiang:} Conceptualization, Formal analysis, Supervision, Writing -- review \& editing.
-\section*{Data availability}
-ABIDE-I, ABIDE-II and ADHD-200 are public. Code and summary tables are available at \url{https://github.com/123jc-hu/class-pure-sites}.
+\textbf{Jincheng Hu:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Visualization, Writing -- original draft. \textbf{Ping Xie:} Conceptualization, Funding acquisition, Supervision, Writing -- review \& editing. \textbf{Jiaxin Li, Sha Wang and Mengchen Liu:} Data curation, Visualization, Writing -- review \& editing. \textbf{Guoqian Jiang:} Conceptualization, Formal analysis, Supervision, Writing -- review \& editing.
+\section*{Data availability and ethics}
+ABIDE-I, ABIDE-II, ADHD-200 and the open release of SRPBS are public, de-identified data; each contributing site obtained ethics approval and informed consent, so this secondary analysis required no further approval. The SRPBS repository terms forbid redistribution of participant-level derivatives. Code and site-level summary tables: \url{https://github.com/123jc-hu/class-pure-sites}.
 \section*{Declaration of generative AI and AI-assisted technologies\\ in the manuscript preparation process}
 During the preparation of this work the authors used Claude (Anthropic) to improve the language and readability of the manuscript. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 \section*{Acknowledgements}
-This work was supported by the National Natural Science Foundation of China (62471429).
+This work was supported by the National Natural Science Foundation of China (62471429). {\sloppy Data used in the preparation of this work were obtained from the DecNef Project Brain Data Repository (\url{https://bicr-resource.atr.jp/srpbsopen/}), collected as part of the Japanese Strategic Research Program for the Promotion of Brain Science (SRPBS) supported by the Japanese Advanced Research and Development Programs for Medical Innovation (AMED).\par}
 
 
 % let reference entries break across pages; otherwise unbreakable entries leave gaps at page bottoms

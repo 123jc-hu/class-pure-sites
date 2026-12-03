@@ -17,15 +17,21 @@ def table():
     return t[a.META+['collection','watch','pool_main','pool_secondary','mixed_reference','adult_male_reference']]
 
 
+def pool_plans(f,pool,repeats):
+    ids=f.index.to_numpy();work=[]
+    for repeat in range(repeats):
+        for fold,(tr,te) in enumerate(StratifiedKFold(5,shuffle=True,random_state=repeat).split(ids,f.label)):
+            work.append(dict(job_id=f'{pool}_subject_r{repeat}_f{fold}',pool=pool,evaluation='subject',site_definition='separate',repeat=repeat,seed=repeat,outer_fold=fold,held_site='',train=f.loc[ids[tr],'FILE_ID'].tolist(),test=f.loc[ids[te],'FILE_ID'].tolist()))
+    for site in sorted(f.site.unique()):
+        work.append(dict(job_id=f'{pool}_LOSO_{site}',pool=pool,evaluation='LOSO',site_definition='separate',repeat=-1,seed=0,outer_fold=-1,held_site=site,train=f.loc[f.site.ne(site),'FILE_ID'].tolist(),test=f.loc[f.site.eq(site),'FILE_ID'].tolist()))
+    for j in work:j['standardizer_fit']=j['train']
+    return work
+
+
 def plans(secondary_repeats=50):
     t=table();work=[]
     for pool,repeats in [('main',50),('secondary',secondary_repeats)]:
-        ids=t.index[t['pool_'+pool]].to_numpy();f=t.loc[ids]
-        for repeat in range(repeats):
-            for fold,(tr,te) in enumerate(StratifiedKFold(5,shuffle=True,random_state=repeat).split(ids,f.label)):
-                work.append(dict(job_id=f'{pool}_subject_r{repeat}_f{fold}',pool=pool,evaluation='subject',site_definition='separate',repeat=repeat,seed=repeat,outer_fold=fold,held_site='',train=t.loc[ids[tr],'FILE_ID'].tolist(),test=t.loc[ids[te],'FILE_ID'].tolist()))
-        for site in sorted(f.site.unique()):
-            work.append(dict(job_id=f'{pool}_LOSO_{site}',pool=pool,evaluation='LOSO',site_definition='separate',repeat=-1,seed=0,outer_fold=-1,held_site=site,train=f.loc[f.site.ne(site),'FILE_ID'].tolist(),test=f.loc[f.site.eq(site),'FILE_ID'].tolist()))
+        work.extend(pool_plans(t.loc[t['pool_'+pool]],pool,repeats))
     f=t.loc[t.mixed_reference]
     for site in sorted(f.site.unique()):work.append(dict(job_id=f'main_no_KUL_{site}',pool='main',evaluation='LOSO_no_KUL',site_definition='separate',repeat=-1,seed=0,outer_fold=-1,held_site=site,train=f.loc[f.site.ne(site),'FILE_ID'].tolist(),test=f.loc[f.site.eq(site),'FILE_ID'].tolist()))
     f=t.loc[t.pool_secondary];nyu=f.collection.isin(['ABIDEII-NYU_1','ABIDEII-NYU_2'])
