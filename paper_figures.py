@@ -92,10 +92,10 @@ def fig3():
                 b0[(r['k'], False)] = float(r['mean'])
             if r['reverse'] == 'True' and r['metric'] == 'pooled_AUC':
                 b0[(r['k'], True)] = float(r['mean'])
-    fig, axes = plt.subplots(2, 2, figsize=(7.0, 4.0), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.8), sharex=True, sharey=True)
     for i, k in enumerate(('2', '4')):
         for j, d in enumerate(('oneway', 'twoway')):
-            ax = axes[i, j]
+            ax = axes[2 * i + j]
             ax.grid(color=GRID, lw=0.5, zorder=0)
             ax.axvline(0.5, color=INK2, lw=0.6, ls=(0, (3, 2)), zorder=1)
             for meth, col in (('C0', STD), ('L3', L3C)):
@@ -110,17 +110,15 @@ def fig3():
                     off, ha = ((-6, 0), 'right') if meth == 'L3' else ((5, -8), 'left')
                     ax.annotate(f'b={b}' if b in (0, 10) else f'{b}', (xb, yb), xytext=off, va='center',
                                 textcoords='offset points', ha=ha, fontsize=6, color=INK2)
-            ax.set_title(f"$k={k}$, {'one-way' if d == 'oneway' else 'two-way'} bridging", loc='left')
-            if i == 1:
-                ax.set_xlabel('$\\mathrm{AUC}_R$')
-            if j == 0:
-                ax.set_ylabel('$\\mathrm{AUC}_W$')
-    axes[0, 0].set_xlim(0.05, 0.72)
-    axes[0, 0].set_ylim(0.54, 0.665)
+            title(ax, f"{'abcd'[2 * i + j]}  $k={k}$, {'one-way' if d == 'oneway' else 'two-way'}")
+            ax.set_xlabel('$\\mathrm{AUC}_R$')
+    axes[0].set_ylabel('$\\mathrm{AUC}_W$')
+    axes[0].set_xlim(0.05, 0.72)
+    axes[0].set_ylim(0.54, 0.665)
     hs = [Line2D([], [], color=STD, lw=1.6, marker='o', ms=4, mec='white', label='C0: pooled logistic regression'),
           Line2D([], [], color=L3C, lw=1.6, marker='o', ms=4, mec='white', label='L3: within-site pairs')]
     fig.legend(handles=hs, loc='upper center', ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0))
-    fig.tight_layout(pad=0.4, rect=(0, 0, 1, 0.95))
+    fig.tight_layout(pad=0.4, w_pad=0.6, rect=(0, 0, 1, 0.9))
     fig.savefig(OUT / 'fig3_tradeoff.pdf')
     plt.close(fig)
 
@@ -286,20 +284,20 @@ def fig_anatomy():
                     r['reverse'] == 'True' and r['metric'] == 'pooled_AUC'):
                 tab[('B0', r['reverse'] == 'True')] = f(r['mean'])
     models = [
-        ('a  Class-pure, pooled (B0)', 'B0', ranks_by_job(
+        ('c  Class-pure, pooled (B0)', 'B0', ranks_by_job(
             'T12A/predictions.csv', lambda r: r['arm'] == 'P' and r['k'] == '2' and r['n'] == '40'
             and r['no_zero_roi'] == 'False', 'probability')),
-        ('b  Two-way bridging, pooled (C0)', 'C0', ranks_by_job(
+        ('d  Two-way bridging, pooled (C0)', 'C0', ranks_by_job(
             'T13B/reference_predictions.csv', lambda r: r['feature'] == 'CC200' and r['method'] == 'C0' and r['k'] == '2'
             and r['b'] == '5' and r['direction'] == 'twoway', 'score')),
-        ('c  Two-way bridging, L3', 'L3', ranks_by_job(
+        ('e  Two-way bridging, L3', 'L3', ranks_by_job(
             'T13B/reference_predictions.csv', lambda r: r['feature'] == 'CC200' and r['method'] == 'L3' and r['k'] == '2'
             and r['b'] == '5' and r['direction'] == 'twoway', 'score')),
     ]
     groups = [((False, 1), 'Cases at new sites', CASE, False), ((False, 0), 'Controls at new sites', CTRL, False),
               ((True, 0), 'Reverse set: controls\nat case sites', CTRL, True),
               ((True, 1), 'Reverse set: cases\nat control sites', CASE, True)]
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.7), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.45), sharey=True)
     grid = np.linspace(0, 1, 200)
     for ax, (ttl, key, data) in zip(axes, models):
         ax.axvline(0.5, color=INK2, lw=0.6, ls=(0, (3, 2)), zorder=1)
@@ -447,8 +445,8 @@ def fig_pureonly():
                                                        (('within', 'within_site_AUC'), ('reverse', 'reverse_AUC'))},
          L3C),
     ]
-    fig = plt.figure(figsize=(7.2, 2.8))
-    gs = fig.add_gridspec(1, 4, width_ratios=[1.15, 1.15, 0.85, 0.85], wspace=0.55)
+    fig = plt.figure(figsize=(7.2, 2.6))
+    gs = fig.add_gridspec(1, 2, wspace=0.12)
     for j, (m, xl, ttl) in enumerate((('within', '$\\Delta\\,\\mathrm{AUC}_W$', 'a  Change in $\\mathrm{AUC}_W$'),
                                        ('reverse', '$\\Delta\\,\\mathrm{AUC}_R$', 'b  Change in $\\mathrm{AUC}_R$'))):
         ax = fig.add_subplot(gs[0, j])
@@ -463,14 +461,23 @@ def fig_pureonly():
         ax.tick_params(axis='y', length=0)
         ax.set_xlabel(xl + ' vs. B0')
         ax.set_xlim(*((-0.12, 0.14) if m == 'within' else (-0.3, 0.75)))
+        ax.grid(axis='x', color=GRID, lw=0.5, zorder=0)
         ax.set_ylim(-0.5, 3.5)
         title(ax, ttl)
     axes0 = fig.axes[0]
     axes0.legend(handles=[Line2D([], [], ls='', marker='o', color=INK2, ms=5, label='$k=2$'),
                           Line2D([], [], ls='', marker='s', color=INK2, ms=5, label='$k=4$')],
                  loc='lower left', frameon=False, fontsize=6.3, handletextpad=0.2, bbox_to_anchor=(-0.02, 0.18))
+    fig.savefig(OUT / 'fig_pureonly.pdf', bbox_inches='tight', pad_inches=0.03)
+    plt.close(fig)
+
+
+def fig_gdro():
+    """Group DRO on class-pure data: the shortcut drives every group loss near zero, so the weights stay uniform."""
     diag = [r for r in rows('T15A/rev1/final_diagnostics.csv') if r['method'] == 'GroupDRO' and r['role'] == 'final']
-    ax = fig.add_subplot(gs[0, 2])
+    fig = plt.figure(figsize=(4.2, 2.6))
+    gs = fig.add_gridspec(1, 2, wspace=0.55)
+    ax = fig.add_subplot(gs[0, 0])
     for i, k in enumerate((2, 4)):
         q = [x for r in diag if r['k'] == str(k) for x in eval(r['q'])]
         strip(ax, i, q, STD, w=0.15, s=5, alpha=0.35)
@@ -480,8 +487,8 @@ def fig_pureonly():
     ax.set_xlim(-0.5, 1.9)
     ax.set_ylim(0, 0.4)
     ax.set_ylabel('Final group weight')
-    title(ax, 'c  Group weights')
-    ax = fig.add_subplot(gs[0, 3])
+    title(ax, 'a  Group weights')
+    ax = fig.add_subplot(gs[0, 1])
     for i, k in enumerate((2, 4)):
         ls = [x for r in diag if r['k'] == str(k) for x in eval(r['group_losses'])]
         strip(ax, i, ls, STD, w=0.15, s=5, alpha=0.35)
@@ -493,8 +500,8 @@ def fig_pureonly():
     ax.set_xticks([0, 1], ['$k=2$', '$k=4$'])
     ax.set_xlim(-0.5, 1.9)
     ax.set_ylabel('Training loss per group (site)')
-    title(ax, 'd  Group losses')
-    fig.savefig(OUT / 'fig_pureonly.pdf', bbox_inches='tight', pad_inches=0.03)
+    title(ax, 'b  Group losses')
+    fig.savefig(OUT / 'fig_gdro.pdf', bbox_inches='tight', pad_inches=0.03)
     plt.close(fig)
 
 
@@ -692,7 +699,7 @@ def fig_sitecode():
     for r in rows('T18/part1/A1_repeat_metrics.csv'):
         a1[r['group']][r['mode']].append(f(r['value']))
     chance_ = {r['group']: f(r['chance']) for r in rows('T18/part1/A1_main_table.csv')}
-    fig = plt.figure(figsize=(7.2, 2.9))
+    fig = plt.figure(figsize=(7.2, 2.6))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.05, 1.2], wspace=0.28)
     ax = fig.add_subplot(gs[0, 0])
     cohorts = ['ABIDE-I', 'ABIDE-II', 'ADHD-200']
@@ -997,6 +1004,6 @@ if __name__ == '__main__':
     import sys
     OUT.mkdir(parents=True, exist_ok=True)
     todo = sys.argv[1:] or ['fig2', 'fig3', 'fig_problem', 'fig_anatomy', 'fig_evaluation', 'fig_pureonly',
-                            'fig_bridging', 'fig_within', 'fig_lambda', 'fig_replication', 'fig_sitecode', 'fig_sameinst', 'fig_published', 'fig_partial']
+                            'fig_bridging', 'fig_within', 'fig_lambda', 'fig_replication', 'fig_sitecode', 'fig_sameinst', 'fig_published', 'fig_partial', 'fig_gdro']
     for name in todo:
         globals()[name]()

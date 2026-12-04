@@ -50,41 +50,17 @@ $E_{\mathrm{LSPO}}$ (MAE) & n.a. & 0.523 (0.161) & 0.584 (0.115) & 0.592 (0.090)
 \end{tabular}
 \end{table}
 
-\subsection{Site identification and site information in diagnostic scores}
-
-\emph{Methods.} A multinomial logistic regression predicted the site from the features, with nested five-fold cross-validation stratified by site and five seeds. Its balanced accuracy was compared with chance, $1/S$, and with $100$ runs on permuted site labels that reuse the penalty selected most often on the real labels, an approximate rather than exact permutation reference. The site prediction was repeated with controls only and with cases only. For trained B0, C0 and L3 models, the same-diagnosis site AUC is the AUC with which the diagnostic score separates unused participants of one diagnosis at case sites from those at control sites.
-
-\emph{Results.} The site was identified with a balanced accuracy of $0.763$ among the $17$ ABIDE-I sites, $0.722$ among the $13$ ABIDE-II sites and $0.919$ among the six ADHD-200 sites, against chance levels of $0.059$, $0.077$ and $0.167$ and above every permuted run (Fig.~\ref{fig:sitecode}a). Accuracy stayed far above chance with controls only, at $0.683$, $0.548$ and $0.911$, and with cases only, at $0.617$, $0.490$ and $0.903$. The same-diagnosis site AUC of the class-pure model was $0.92$ at $k=2$ and $0.81$ at $k=4$; two-way bridging lowered it to $0.81$ and $0.64$, and the within-site estimator to $0.49$--$0.52$ (Fig.~\ref{fig:sitecode}b). An AUC near $0.5$ means little systematic ordering of scores by training-site role within a diagnosis; it does not show that the score is independent of the site.
-
-\begin{figure}[tbp]
-\centering
-\widefig{figures/fig_sitecode.pdf}
-\caption{Sites are readily identifiable from connectivity, and the score of a pooled model trained on class-pure sites encodes them. (a)~Balanced accuracy of a multinomial logistic regression that predicts the site from the connectivity features, using all participants (grey), controls only (aqua) or cases only (gold); bars are means over five seeds of nested five-fold cross-validation, black dots are $100$ runs with permuted site labels, and dashed lines mark chance, $1/S$. (b)~Same-diagnosis site AUC: within one diagnosis, the AUC with which the diagnostic score separates participants from case sites and from control sites ($0.5$: no systematic ordering by training-site role). Shades of red: pooled models; shades of blue: the within-site estimator L3 ($b=5$). Dots are single repeats ($50$ per condition) averaged over the two diagnoses, large markers are means (ABIDE-I, CC200).}
-\label{fig:sitecode}
-\end{figure}
-
-\subsection{Scores of individual participants}
-
-The class-pure model ranks controls held out at case sites above the cases at new sites, with median ranks of $0.74$ and $0.52$, and cases held out at control sites below the controls at new sites, with $0.24$ and $0.43$ (Fig.~\ref{fig:anatomy}). Two-way bridging moves both reverse-set groups towards the middle under the pooled model, to $0.64$ and $0.39$, and the within-site estimator puts them in the same order as participants at new sites, at $0.46$ for controls and $0.65$ for cases.
-
-\begin{figure}[tbp]
-\centering
-\widefig{figures/fig_anatomy.pdf}
-\caption{The site shortcut ranks subjects by their site ($k=2$, ABIDE-I, CC200). Within each repeat, the scores of all evaluated subjects were converted to ranks between $0$ (most control-like) and $1$ (most case-like), and the ranks were pooled over $50$ repeats. Filled densities: cases (gold) and controls (aqua) at held-out test sites. Dashed densities: the reverse set, that is, controls held out at originally case-pure sites and cases held out at originally control-pure sites. Black ticks mark medians. (a)~The class-pure model scores reverse-set controls as more case-like than the cases at new sites. (b)~Two-way bridging with $b=5$ weakens this inverted ordering under the pooled model but does not remove it. (c)~The within-site estimator orders the reverse set in the same way as subjects at new sites.}
-\label{fig:anatomy}
-\end{figure}
-
 \subsection{Methods that use only class-pure data}
 
 \emph{Methods.} Tuning by LSPO instead of subject-level folds; removal of the subspace spanned by site means (nuisance attribute projection, NAP); per-site standardization; and group distributionally robust optimization (Group DRO) with one group per site~\cite{sagawa2020}, compared with ERM trained by the same gradient optimizer.
 
-\emph{Results.} None of these methods materially reduced the measured shortcut (Fig.~\ref{fig:pureonly}, Table~\ref{tab:methods}). LSPO tuning and NAP changed the $\mathrm{AUC}_W$ by less than $0.002$ and the $\mathrm{AUC}_R$ by less than $0.005$ at every $k$. Per-site standardization produced an AUC of exactly $0.500$ on every metric in every repeat: when each site holds one class, subtracting the site mean also subtracts the class mean. Group DRO differed from ERM by $-0.001$ ($k=2$) and $+0.000$ ($k=4$) in $\mathrm{AUC}_R$, also with a larger step size. The site shortcut already drove every group's training loss to $0.01$--$0.04$, so the group weights stayed close to uniform: the largest weight was $0.28$ against a uniform $0.25$ at $k=2$, and $0.17$ against $0.125$ at $k=4$.
+\emph{Results.} None of these methods materially reduced the measured shortcut (Fig.~\ref{fig:methods}, Table~\ref{tab:methods}). LSPO tuning and NAP changed the $\mathrm{AUC}_W$ by less than $0.002$ and the $\mathrm{AUC}_R$ by less than $0.005$ at every $k$. Per-site standardization produced an AUC of exactly $0.500$ on every metric in every repeat: when each site holds one class, subtracting the site mean also subtracts the class mean. Group DRO differed from ERM by $-0.001$ ($k=2$) and $+0.000$ ($k=4$) in $\mathrm{AUC}_R$, also with a larger step size. The site shortcut already drove every group's training loss to $0.01$--$0.04$, so the group weights stayed close to uniform: the largest weight was $0.28$ against a uniform $0.25$ at $k=2$, and $0.17$ against $0.125$ at $k=4$ (Fig.~\ref{fig:gdro}).
 
 \begin{figure}[tbp]
 \centering
-\widefig{figures/fig_pureonly.pdf}
-\caption{Methods that use only class-pure data leave the shortcut in place (ABIDE-I, CC200, $n=40$). (a, b)~Paired differences from the pure baseline B0 in $\mathrm{AUC}_W$ and in $\mathrm{AUC}_R$, for $k=2$ (circles) and $k=4$ (squares). Group DRO is compared with ERM trained by the same gradient optimizer. Methods on class-pure data are drawn in red; two-way bridging with $b=5$ (blue) is shown for scale. Per-site standardization is omitted because all of its AUCs equal $0.500$. (c)~Final Group DRO weight of each group (site) in each repeat; blue lines mark uniform weights $1/(2k)$. (d)~Final training loss of each group under Group DRO, on a logarithmic scale; black lines are medians and the dashed line is the loss $\log 2$ of a constant score. Dots are single repeats ($50$ per condition), large markers are means.}
-\label{fig:pureonly}
+\includegraphics[width=10cm]{figures/fig_gdro.pdf}
+\caption{Group DRO with one group per site on class-pure training data (ABIDE-I, CC200, $n=40$). (a)~Final weight of each group in each repeat; blue lines mark uniform weights $1/(2k)$. (b)~Final training loss of each group, on a logarithmic scale; black lines are medians and the dashed line is the loss $\log 2$ of a constant score. Each dot is one group in one of $50$ repeats.}
+\label{fig:gdro}
 \end{figure}
 
 \begin{table}[h]
@@ -139,14 +115,7 @@ For KUL\_3, the AUC of its cases against mixed-site controls fell from $0.754$ u
 
 \subsection{Published multi-site methods: results and implementation}
 
-Figure~\ref{fig:published} shows the results summarized in Section~\ref{sec:res-pureonly}. In both settings, the unlabeled features of the test-site participants entered the fit, so both settings are transductive with respect to the test sites; no test labels were used. In the original setting, the reverse set also entered training without labels, and both methods had higher values of $\mathrm{AUC}_R$, up to $0.58$, plausibly because these participants acted as unlabeled bridges; this post hoc comparison also changes the pool size, the feasible MIDA dimension and the scoring. For the MIDA pipeline, subject-level cross-validation of B0 at $k=2$ gave $0.35$, below chance and below its $\mathrm{AUC}_W$ of $0.52$ (Fig.~\ref{fig:published}d), so its internal estimate erred in the opposite direction; we did not examine the cause.
-
-\begin{figure}[!htbp]
-\centering
-\widefig{figures/fig_published.pdf}
-\caption{Two published multi-site methods on class-pure training data (ABIDE-I, $n=40$; population graph network with the Harvard-Oxford atlas, MIDA pipeline and logistic regression with CC200). Red: class-pure design B0 with the reverse set kept out of training, as in a real class-pure collection. Grey, hollow: B0 in the original transductive setting, in which the reverse set entered training without labels. Blue: two-way bridging C0 with $b=5$. (a, b)~$\mathrm{AUC}_R$ at $k=2$ and $k=4$; the shaded region lies below chance. (c)~$\mathrm{AUC}_W$ at $k=2$; black lines mark the same method trained on mixed sites (M). (d)~Subject-level five-fold cross-validation of B0 at $k=2$ (red) against the $\mathrm{AUC}_W$ (blue); bold numbers are the mean differences. Logistic regression is inductive. Numbers above the dots are means; dots are single repeats ($50$).}
-\label{fig:published}
-\end{figure}
+Fig.~\ref{fig:published} shows the results summarized in Section~\ref{sec:res-pureonly}. In both settings, the unlabeled features of the test-site participants entered the fit, so both settings are transductive with respect to the test sites; no test labels were used. In the original setting, the reverse set also entered training without labels, and both methods had higher values of $\mathrm{AUC}_R$, up to $0.58$, plausibly because these participants acted as unlabeled bridges; this post hoc comparison also changes the pool size, the feasible MIDA dimension and the scoring. For the MIDA pipeline, subject-level cross-validation of B0 at $k=2$ gave $0.35$, below chance and below its $\mathrm{AUC}_W$ of $0.52$ (Fig.~\ref{fig:published}d), so its internal estimate erred in the opposite direction; we did not examine the cause.
 
 We ported the TensorFlow code of the population graph network~\cite{parisot2018} line by line to PyTorch, fitted its recursive feature elimination on the training participants only, and used the Harvard-Oxford atlas of the original paper. We ran the authors' code of the MIDA pipeline~\cite{kunda2023}. Before the main runs, each method reproduced its published ABIDE-I accuracy within three percentage points, a margin fixed in advance: $69.2\%$ against $70.4\%$, and $71.9\%$ against $73.0\%$. The MIDA pipeline departed from the original in two respects. It received only age and sex as phenotypes, because full-scale IQ carries diagnostic information and eye status during the scan is set by the acquisition protocol and therefore identifies the site. Its MIDA dimension was searched only over values not larger than the number of participants in the fit; $h=300$ was unavailable in $32$ of $50$ B0 repeats when the reverse set was kept out of training. To score the reverse set after training, we projected it with the learned MIDA kernel, centered with the column means of the fitted kernel, and attached its nodes to the trained graph by the original edge rules followed by one forward pass; this out-of-sample scoring is our extension of the authors' code. Full results are in Table~\ref{tab:published}.
 
@@ -159,17 +128,6 @@ Fig.~\ref{fig:replication} shows the distributions underlying the ABIDE-II and A
 \widefig{figures/fig_replication.pdf}
 \caption{Replication on ABIDE-II (Gordon atlas, $n=20$; top row) and on ADHD-200 (CC200, $n=20$, only $k=1$; bottom row); on ADHD-200 the purity-cost criterion was not met. (a, d)~$\mathrm{AUC}_W$ of P (red) and M (grey) and $\mathrm{AUC}_R$ of P (hollow markers, dashed line). (b, e)~Estimates from training data against $\mathrm{AUC}_W$ on new sites, for subject-level cross-validation (red) and LSPO (blue), which requires $k\ge2$. (c, f)~$\mathrm{AUC}_R$ of C0 (red) and L3 (blue) in each bridged cell; no arrow is drawn where the two differ by less than $0.04$. Dots are single repeats, large markers are means, and dashed lines mark chance or $y=x$.}
 \label{fig:replication}
-\end{figure}
-
-\subsection{Within-site estimation across bridge numbers}
-
-Fig.~\ref{fig:tradeoff} shows the within-site estimator and the pooled model as bridges are added (Section~\ref{sec:res-within}).
-
-\begin{figure}[h]
-\centering
-\widefig{figures/fig3_tradeoff.pdf}
-\caption{The within-site estimator keeps the $\mathrm{AUC}_R$ above chance from the smallest number of bridges, whereas the pooled model approaches it only as $L$ falls. Within-site test AUC against $\mathrm{AUC}_R$ as bridges are added (ABIDE-I, CC200; means over $50$ repeats). Each point is one number of bridges per site $b$; $b=0$ is the class-pure baseline, for which L3 is undefined. Red: pooled model C0; blue: within-site estimator L3.}
-\label{fig:tradeoff}
 \end{figure}
 
 \section{SRPBS cohort}\label{app:srpbs}
