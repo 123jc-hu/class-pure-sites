@@ -222,7 +222,7 @@ def fig_problem():
                     color=INK)
     chance(ax)
     ax.text(3.45, 0.52, 'chance', ha='right', fontsize=6.3, color=INK2)
-    ax.text(3.45, 0.025, 'model ranks by site', ha='right', fontsize=6.3, color=INK2)
+    ax.text(3.45, 0.025, 'reversed case-control ranking', ha='right', fontsize=6.3, color=INK2)
     ax.set_xticks(range(4), [str(k) for k in ks])
     ax.set_xlabel('Class-pure sites per class $k$')
     ax.set_ylabel('$\\mathrm{AUC}_R$ of P')

@@ -5,7 +5,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'paper' / 'tables'
-FAMILY = {1: ('Cost of class purity', '类别纯度的代价'), 2: ('Evaluation', '评估'), 3: ('Bridging', '桥接'),
+FAMILY = {1: ('Cost of class purity', '纯类代价'), 2: ('Evaluation', '评估'), 3: ('Bridging', '桥接'),
           4: ('Within-site estimation', '站点内估计'), 5: ('Methods on class-pure data', '只用纯类数据的方法'),
           6: ('Replication', '复现')}
 CONTRAST = {'M-P': 'M $-$ P', 'E_subj-truth': '$E_{\\mathrm{subj}}-$ truth',
@@ -13,7 +13,7 @@ CONTRAST = {'M-P': 'M $-$ P', 'E_subj-truth': '$E_{\\mathrm{subj}}-$ truth',
             'C0-B0': 'C0 $-$ B0', 'C0-S0': 'C0 $-$ S0', 'L3-C0': 'L3 $-$ C0', 'GroupDRO-B0': 'Group DRO $-$ ERM',
             'LSPO-selected-B0': 'LSPO tuning $-$ B0', 'NAP-B0': 'NAP $-$ B0', 'P_k4-P_k1': 'P, $k$4 $-$ $k$1',
             'gap_k4-gap_k1': 'cost, $k$4 $-$ $k$1'}
-METRIC = {'within_site_AUC': ('test', '测试'), 'reverse_AUC': ('reverse', '反向集')}
+METRIC = {'within_site_AUC': ('$\\mathrm{AUC}_W$',) * 2, 'reverse_AUC': ('$\\mathrm{AUC}_R$',) * 2}
 
 
 def tests_table():
@@ -27,8 +27,9 @@ def tests_table():
     for lang in (0, 1):
         head = ('Cohort & Contrast & Metric & Cell & $J$ & Mean & $n_{>0}$ & $p$ & $p_{\\mathrm{Holm}}$\\\\',
                 '队列 & 对比 & 指标 & 格子 & $J$ & 均值 & $n_{>0}$ & $p$ & $p_{\\mathrm{Holm}}$\\\\')[lang]
-        cap = ('Corrected resampled $t$-tests of the paired contrasts (test: within-site AUC on new sites; '
-               'reverse: reverse-set AUC).', '配对对比的校正重抽样 $t$ 检验（测试：新站点上的站点内 AUC；反向集：反向集 AUC）。')[lang]
+        cap = ('Corrected resampled $t$-tests of the paired contrasts ($\\mathrm{AUC}_W$: within-site AUC on held-out '
+               'sites; $\\mathrm{AUC}_R$: site-reversal AUC).',
+               '配对对比的校正重抽样 $t$ 检验（$\\mathrm{AUC}_W$：留出站点上的站点内 AUC；$\\mathrm{AUC}_R$：站点反转 AUC）。')[lang]
         lines = ['\\begin{longtable}{lllcrrrrr}', f'\\caption{{{cap}}}\\label{{tab:tests}}\\\\', '\\toprule', head,
                  '\\midrule', '\\endfirsthead', '\\toprule', head, '\\midrule', '\\endhead', '\\bottomrule', '\\endfoot']
         for fam, g in d.groupby('family'):
@@ -37,7 +38,7 @@ def tests_table():
                 c = CONTRAST[x.contrast]
                 if lang:
                     c = c.replace('truth', '真值').replace('abs.\\ error LSPO $-$ subj.', '绝对误差 LSPO $-$ 被试').replace(
-                        'LSPO tuning', 'LSPO 选参').replace('cost,', '代价,')
+                        'LSPO tuning', 'LSPO 调参').replace('cost,', '代价,')
                 cell = x.cell.replace('oneway', '1w').replace('twoway', '2w')
                 lines.append(f'{x.dataset} & {c} & {METRIC[x.metric][lang]} & {cell} & {x.J} & '
                              f'${x["mean"]:+.3f}$ & {x.npos} & {x.p:.3f} & {x.p_Holm:.3f}\\\\')
