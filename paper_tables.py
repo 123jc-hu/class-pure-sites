@@ -8,7 +8,7 @@ OUT = ROOT / 'paper' / 'tables'
 FAMILY = {1: ('Cost of class purity', '纯类代价'), 2: ('Evaluation', '评估'), 3: ('Bridging', '桥接'),
           4: ('Within-site estimation', '站点内估计'), 5: ('Methods on class-pure data', '只用纯类数据的方法'),
           6: ('Replication', '复现')}
-CONTRAST = {'M-P': 'M $-$ P', 'E_subj-truth': '$E_{\\mathrm{subj}}-$ truth',
+CONTRAST = {'M-P': 'M $-$ P', 'E_subj-truth': '$E_{\\mathrm{subj}}-\\mathrm{AUC}_W$',
             'abs(E_LSPO-truth)-abs(E_subj-truth)': 'abs.\\ error LSPO $-$ subj.',
             'C0-B0': 'C0 $-$ B0', 'C0-S0': 'C0 $-$ S0', 'L3-C0': 'L3 $-$ C0', 'GroupDRO-B0': 'Group DRO $-$ ERM',
             'LSPO-selected-B0': 'LSPO tuning $-$ B0', 'NAP-B0': 'NAP $-$ B0', 'P_k4-P_k1': 'P, $k$4 $-$ $k$1',
@@ -37,7 +37,7 @@ def tests_table():
             for _, x in g.iterrows():
                 c = CONTRAST[x.contrast]
                 if lang:
-                    c = c.replace('truth', '真值').replace('abs.\\ error LSPO $-$ subj.', '绝对误差 LSPO $-$ 被试').replace(
+                    c = c.replace('abs.\\ error LSPO $-$ subj.', '绝对误差 LSPO $-$ 被试').replace(
                         'LSPO tuning', 'LSPO 调参').replace('cost,', '代价,')
                 cell = x.cell.replace('oneway', '1w').replace('twoway', '2w')
                 lines.append(f'{x.dataset} & {c} & {METRIC[x.metric][lang]} & {cell} & {x.J} & '
