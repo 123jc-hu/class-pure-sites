@@ -38,7 +38,7 @@ is a separable, strictly convex function of the $b_j$ and of the $d_j$, each set
 \[
 L=\frac2k\,g(p)^2,\qquad g(p)=\frac{m^2-p}{m^2+mt+p}.
 \]
-Here $g'(p)=-(2m^2+mt)/(m^2+mt+p)^2<0$. If $B\le2km$, then $t\le2m$ and $p\le t^2/4\le m^2$, so $g\ge0$ and $g^2$ decreases in $p$; $p$ is largest at $u=v$. The condition cannot be dropped: for $k=1$, $m=2$, $B=5$, the split $(u,v)=(4,1)$ gives $uv=m^2$ and $L=0$, the even split gives $L=0.0247$, and the best near-even integer split $(3,2)$ gives $L=0.02$. All experimental cells have $b\le m$ and hence $B\le2km$.
+Here $g'(p)=-(2m^2+mt)/(m^2+mt+p)^2<0$. If $B\le2km$, then $t\le2m$ and $p\le t^2/4\le m^2$, so $g\ge0$ and $g^2$ decreases in $p$; $p$ is largest at $u=v$. The condition cannot be dropped: for $k=1$, $m=2$, $B=5$, the split $(u,v)=(4,1)$ gives $uv=m^2$ and $L=0$, the even split gives $L=0.0247$, and the best near-even integer split $(3,2)$ gives $L=0.02$. All experimental configurations have $b\le m$ and hence $B\le2km$.
 
 \subsection{Proposition~\ref{prop:within}}
 
@@ -52,7 +52,7 @@ WSPL and the exact conditional logistic likelihood are different objectives. For
 
 The following result, summarized in the Methods, was derived after the experiments.
 
-\begin{proposition}[Leakage in score gaps]\label{prop:leak}
+\begin{proposition}[Site term in score gaps]\label{prop:leak}
 Fix a symmetric $Q\succeq0$ and consider the pooled linear scorer $w=Q(\bar x_A-\bar x_T)$ and the within-site scorer $\tilde w=Q\tilde\Delta$. Score a new case from training site $s$ and a new control from training site $r$, and let $\Gamma$ be the score gap (case minus control). Under (A0) and (A1), with new participants whose residuals are independent of the training sample given the shared site effects:
 (a) for the pooled scorer, $\mathbb{E}\,\Gamma=\Delta^\top Q\Delta+(c_s-c_r)\operatorname{tr}(Q\Sigma_u)$;
 (b) in the symmetric designs, with $b\le m$ under two-way bridging, a reverse-set pair has $c_s-c_r=-\sqrt{2L/k}$, so $\mathbb{E}\,\Gamma_{\mathrm{rev}}=\Delta^\top Q\Delta-\sqrt{2L/k}\,\operatorname{tr}(Q\Sigma_u)$, whereas a pair from $\mathcal{P}_S$ has $c_s-c_r=+\sqrt{2L/k}$;
@@ -61,7 +61,7 @@ Fix a symmetric $Q\succeq0$ and consider the pooled linear scorer $w=Q(\bar x_A-
 Parts (a)--(c) also hold for class-pure designs.
 \end{proposition}
 
-\emph{Proof.} Assume (A0) and (A1). New participants share the site effect $u_s$ of their site with the training participants of that site; their residuals $\varepsilon$ are independent of the training sample. By Proposition~\ref{prop:L}, $w=Q\Delta+Q\sum_qc_q(u_q-m_u)+Q\bar e$ with $\bar e=\bar\varepsilon_A-\bar\varepsilon_T$, where $\sum_qc_q=0$ allows centring. A new case from site $s$ and a new control from site $r$ give $x_{\mathrm{case}}-x_{\mathrm{ctrl}}=\Delta+(u_s-m_u)-(u_r-m_u)+\varepsilon_{\mathrm{case}}-\varepsilon_{\mathrm{ctrl}}$. Taking the expectation of $\Gamma=w^\top(x_{\mathrm{case}}-x_{\mathrm{ctrl}})$, all cross terms vanish by independence except $\Delta^\top Q\Delta$ and
+\emph{Proof.} Assume (A0) and (A1). New participants share the site effect $u_s$ of their site with the training participants of that site; their residuals $\varepsilon$ are independent of the training sample. By Proposition~\ref{prop:L}, $w=Q\Delta+Q\sum_qc_q(u_q-m_u)+Q\bar e$ with $\bar e=\bar\varepsilon_A-\bar\varepsilon_T$, where $\sum_qc_q=0$ allows centering. A new case from site $s$ and a new control from site $r$ give $x_{\mathrm{case}}-x_{\mathrm{ctrl}}=\Delta+(u_s-m_u)-(u_r-m_u)+\varepsilon_{\mathrm{case}}-\varepsilon_{\mathrm{ctrl}}$. Taking the expectation of $\Gamma=w^\top(x_{\mathrm{case}}-x_{\mathrm{ctrl}})$, all cross terms vanish by independence except $\Delta^\top Q\Delta$ and
 \[
 \mathbb{E}\Big[\Big(\sum_qc_q(u_q-m_u)\Big)^{\!\top}Q\big((u_s-m_u)-(u_r-m_u)\big)\Big]=(c_s-c_r)\operatorname{tr}(Q\Sigma_u),
 \]
@@ -116,10 +116,10 @@ Prop.~\ref{prop:targets}, $\mathrm{AUC}_W$ / $\mathrm{AUC}_B$ ($400{,}000$ draws
 
 \section{Pre-specified criteria}\label{app:criteria}
 
-Each experiment was specified in writing before it was run, including the cells, the repeats, the primary metric and the criteria that would count as success. In the confirmation of WSPL, two cells, CC200 at $k=2$ and $b=5$ with one-way and two-way bridging, reused the exploratory results that had motivated it; its criteria were fixed before the other cells were run. Table~\ref{tab:criteria} lists every criterion in the order in which the criteria were fixed, with its outcome, including criteria for methods that are not reported in the main text. The following analyses in the main text were not pre-specified and are labeled as exploratory or post hoc where they appear: the rank correlation between $L$ and the $\mathrm{AUC}_R$ over cells that had been inspected before Proposition~\ref{prop:L} was written, the AUC version of the difference-in-differences for KUL\_3, the comparison of the two settings for the published methods, whose own criteria N1 and N2 were fixed before it was run, the score ranks of individual participants, computed from existing predictions, and three descriptions added after all results were known: the training-site composition across $k$ and $n$, the relation between the relative reduction in $L$ and the gain of cross-class bridging, and the relation between $L$ and the gain of WSPL in $\mathrm{AUC}_R$. Proposition~\ref{prop:leak} was derived after the experiments. For SRPBS, the overall level of the leave-one-site-out AUC of both disorders was known from a companion analysis of the same data before the criteria were fixed, but no result of the class-pure constructions was. Two observations on the replications were made after their results were known: the lowest full-pool $\mathrm{AUC}_W$ of the two comparisons that missed the purity-cost criterion, and the comparison of the SRPBS outcome of criterion R4 with ADHD-200. In the deep pilot, the learning rate of the autoencoder was lowered from $10^{-3}$ to $10^{-4}$ after the training loss diverged; this change was judged on training losses only. In timing runs of the domain-adversarial network, the loss diverged because the encoder could enlarge its unnormalized features without bound, and the layer normalization at the input of the discriminator was added before the formal runs, again judged on training losses only.
+Each experiment was specified in writing before it was run, including the configurations, the repeats, the primary metric and the criteria that would count as success. In the confirmation of WSPL, two configurations, CC200 at $k=2$ and $b=5$ with one-way and two-way bridging, reused the exploratory results that had motivated it; its criteria were fixed before the other configurations were run. Table~\ref{tab:criteria} lists every criterion in the order in which the criteria were fixed, with its outcome, including criteria for methods that are not reported in the main text. The following analyses in the main text were not pre-specified and are labeled as exploratory or post hoc where they appear: the rank correlation between $L$ and the $\mathrm{AUC}_R$ over configurations that had been inspected before Proposition~\ref{prop:L} was written, the AUC version of the difference-in-differences for KUL\_3 and NYU\_2, the comparison of the two settings for the published methods, whose own criteria N1 and N2 were fixed before it was run, the score ranks of individual participants, computed from existing predictions, and six descriptions added after all results were known: the training-site composition across $k$ and $n$, the relation between the relative reduction in $L$ and the gain of cross-class bridging, the relation between $L$ and the gain of WSPL in $\mathrm{AUC}_R$, the count of all configurations that favored cross-class bridging, the comparison of the $\mathrm{AUC}_W$ of WSPL with that of class-pure training over all configurations, and the comparison of the mean $\mathrm{AUC}_R$ with the mean $\mathrm{AUC}_W$ as a benchmark for the remaining shortcut. Proposition~\ref{prop:leak} was derived after the experiments. For SRPBS, the overall level of the leave-one-site-out AUC of both disorders was known from a companion analysis of the same data before the criteria were fixed, but no result of the class-pure constructions was. Two observations on the replications were made after their results were known: that the two comparisons that missed the criterion for the loss from class-pure training had the lowest $\mathrm{AUC}_W$ after mixed training on all available sites, and the comparison of the SRPBS outcome of criterion R4 with ADHD-200. In the deep pilot, the learning rate of the autoencoder was lowered from $10^{-3}$ to $10^{-4}$ after the training loss diverged; this change was judged on training losses only. In timing runs of the domain-adversarial network, the loss diverged because the encoder could enlarge its unnormalized features without bound, and the layer normalization at the input of the discriminator was added before the formal runs, again judged on training losses only.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright}p{0.19\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
+\begin{longtable}{>{\raggedright}p{0.19\linewidth}>{\raggedright}p{0.42\linewidth}>{\raggedright}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
 \caption{Pre-specified criteria and outcomes, in the order in which they were fixed. ABIDE-I with CC200 unless stated otherwise; values are means over repeats.}\label{tab:criteria}\\
 \toprule
 Analysis & Criterion & Result & Met\\
@@ -131,41 +131,41 @@ Analysis & Criterion & Result & Met\\
 \endhead
 \bottomrule
 \endfoot
-Cost of purity & P1: M $-$ P $\ge0.05$ at $k=1$ & $0.057$ & yes\tabularnewline
- & P2: P higher and cost lower at $k=6$ than at $k=1$ & $+0.017$; $0.057\to0.015$ & yes\tabularnewline
+Loss from class-pure training & P1: M $-$ P $\ge0.05$ at $k=1$ & $0.057$ & yes\tabularnewline
+ & P2: P higher and loss lower at $k=6$ than at $k=1$ & $+0.017$; $0.057\to0.015$ & yes\tabularnewline
  & P3: from $n=20$ to $80$ at $k=2$, P gains less than M & $0.034$ vs $0.080$ & yes\tabularnewline
 Evaluation & V1: $E_{\mathrm{subj}}-\mathrm{AUC}_W$ $\ge0.10$ at $k=2$ & $+0.365$ & yes\tabularnewline
  & V2: LSPO closer to $\mathrm{AUC}_W$ than $E_{\mathrm{subj}}$ at $k=2,4,6$ & MAE $0.16/0.11/0.09$ vs $0.37/0.27/0.19$ & yes\tabularnewline
  & M1: LSPO tuning does not lower test AUC and raises $\mathrm{AUC}_R$ ($k=2$; $k=4$) & $+0.001/+0.004$; $-0.000/+0.003$ & $k=2$ only\tabularnewline
  & M2: projection of the site differences within each diagnosis raises test and $\mathrm{AUC}_R$ at $k=2$ and $4$ & $-0.001$, $-0.000$ & no\tabularnewline
-Explicit site and diagnosis correction before LR (C2; not in main text) & R1: two-way $b=5$ recovers $\ge50\%$ of the cost and $\mathrm{AUC}_R$ $\ge0.40$ & $84\%$; $0.07$ & no\tabularnewline
+Explicit site and diagnosis correction before LR (C2; not in main text) & R1: two-way $b=5$ recovers $\ge50\%$ of the loss and $\mathrm{AUC}_R$ $\ge0.40$ & $84\%$; $0.07$ & no\tabularnewline
  & R2: C2 $-$ C0 test AUC $>0$ at $b=2$ and $5$ & mixed signs & no\tabularnewline
  & R3: C2 (one-way, $b=5$, $+10$ subjects) $\ge$ P with $n=80$ ($+80$) & $+0.002$ & yes\tabularnewline
 Same-class control & D1: two-way $b=5$, C0 $-$ S0 $>0$ in test and $\mathrm{AUC}_R$ & $+0.044$, $+0.24$ ($k=2$) & yes\tabularnewline
  & D2: same, one-way & $+0.015$, $+0.10$ & yes\tabularnewline
-Robustness (QC subset, HO, BrainNetCNN) & Q1: M $-$ P $\ge0.03$ at $k=1$, lower cost and higher $\mathrm{AUC}_R$ at $k=6$; Q2 as V1/V2; Q3 as D1 & Table~\ref{tab:robust} & yes, all three\tabularnewline
+Robustness (QC subset, HO, BrainNetCNN) & Q1: M $-$ P $\ge0.03$ at $k=1$, lower loss and higher $\mathrm{AUC}_R$ at $k=6$; Q2 as V1/V2; Q3 as D1 & Table~\ref{tab:robust} & yes, all three\tabularnewline
 Within-site model on mixed data (exploratory precursor) & N1: WSPL $-$ L0 $\ge+0.01$ with $\ge70\%$ positive repeats & $+0.008$, $78\%$ & no\tabularnewline
  & N2: $|$WSPL $-$ SI$|<0.005$ & $0.006$ & no\tabularnewline
-Within-site estimator (CC200 and HO) & E1: in all four $b=5$ cells, WSPL $\mathrm{AUC}_R$ $\ge0.50$ and above C0 & $0.59$--$0.65$ & yes\tabularnewline
+Within-site estimator (CC200 and HO) & E1: in all four $b=5$ configurations, WSPL $\mathrm{AUC}_R$ $\ge0.50$ and above C0 & $0.59$--$0.65$ & yes\tabularnewline
  & E2: two-way $b=5$, WSPL $-$ C0 test AUC $\ge-0.01$ & $+0.005$ to $+0.009$ & yes\tabularnewline
 Design criteria (CC200 and HO) & G1: even minus concentrated allocation $>0$, two-way $k=4$ & $+0.040$, $+0.037$ & yes\tabularnewline
- & G2: over B0 and C0 cells, Spearman$(L$, pooled $\mathrm{AUC}_R$$)\le-0.8$ & $-0.997$, $-0.991$ & yes\tabularnewline
+ & G2: over B0 and C0 configurations, Spearman$(L$, pooled $\mathrm{AUC}_R$$)\le-0.8$ & $-0.997$, $-0.991$ & yes\tabularnewline
  & G3: ComBat null test, $\mathrm{AUC}_R$ in $[0.40,0.60]$ & EB: $0.000$ (4 of 4 groups fail); without EB: 3 of 4 pass & no\tabularnewline
  & G4: $|$SI $-$ WSPL$|<0.005$ in test AUC & $0.003$--$0.004$ & yes\tabularnewline
-ABIDE-II replication & R1: M $-$ P $\ge0.03$ at $k=1$, with lower cost and higher P $\mathrm{AUC}_R$ at $k=4$ & $0.050\to-0.000$; $\mathrm{AUC}_R$ $0.018\to0.255$ & yes\tabularnewline
+ABIDE-II replication & R1: M $-$ P $\ge0.03$ at $k=1$, with lower loss and higher P $\mathrm{AUC}_R$ at $k=4$ & $0.050\to-0.000$; $\mathrm{AUC}_R$ $0.018\to0.255$ & yes\tabularnewline
  & R2: $E_{\mathrm{subj}}-\mathrm{AUC}_W$ $\ge0.10$ at $k=2$; LSPO closer to $\mathrm{AUC}_W$ than $E_{\mathrm{subj}}$ at $k=2$ and $4$ & $+0.376$; MAE $0.19/0.18$ vs $0.38/0.28$ & yes\tabularnewline
  & R3: two-way $b=5$, C0 $-$ S0 $>0$ in test AUC and $\mathrm{AUC}_R$ at $k=2$ and $4$ & $17$ and $4$ feasible repeats & not assessable\tabularnewline
  & R4: $k=2$, $b=5$, one-way and two-way: WSPL $\mathrm{AUC}_R\ge0.50$ and above C0; two-way test $\ge-0.01$ & $0.61$, $0.63$ vs $0.22$, $0.39$; $-0.006$ & yes\tabularnewline
- & R5: over $11$ B0 and C0 cells, Spearman$(L$, pooled $\mathrm{AUC}_R$$)\le-0.8$ & $-0.970$ & yes\tabularnewline
+ & R5: over $11$ B0 and C0 configurations, Spearman$(L$, pooled $\mathrm{AUC}_R$$)\le-0.8$ & $-0.970$ & yes\tabularnewline
 Group DRO & G0: gradient ERM within $0.01$ of sklearn ERM & $0.001$--$0.003$ & yes\tabularnewline
  & H1: Group DRO $-$ ERM $\mathrm{AUC}_R$ $<0.05$ at $k=2$ and $4$ & $-0.001$, $+0.000$ & yes\tabularnewline
 KUL\_3 (ABIDE-II) & K1: DiD in sensitivity $\ge0.10$ & $+0.59$ & yes\tabularnewline
-Mixed objective, tuned by $\widetilde{\mathrm{AUC}}_W$ & W1: $\mathrm{AUC}_R$ $\ge$ WSPL $-0.02$ in all four $b=5$ cells & $-0.05$ to $-0.18$ & no\tabularnewline
- & W2: test AUC $\ge\max($C0, WSPL$)-0.005$ in all four cells & 3 of 4 cells & no\tabularnewline
+Mixed objective, tuned by $\widetilde{\mathrm{AUC}}_W$ & W1: $\mathrm{AUC}_R$ $\ge$ WSPL $-0.02$ in all four $b=5$ configurations & $-0.05$ to $-0.18$ & no\tabularnewline
+ & W2: test AUC $\ge\max($C0, WSPL$)-0.005$ in all four configurations & 3 of 4 configurations & no\tabularnewline
  & W3: tuning by subject folds lowers $\mathrm{AUC}_R$ by $\ge0.05$ & $0.146$ & yes\tabularnewline
 Deep pilot ($k=2$, $b=5$ two-way, repeats $0$--$9$; selects the candidate for Section~\ref{app:deep}) & T1: $\mathrm{AUC}_R$ $\ge0.55$ and test AUC $\ge$ deep ERM $-0.01$, for each of three candidates & encoder on training data, WSPL head: $0.49$; encoder on training and external data, WSPL head: $0.59$; end-to-end pair loss: $0.49$ & second candidate only\tabularnewline
  & T2: for a candidate meeting T1, WSPL head $-$ logistic head $\mathrm{AUC}_R$ $\ge0.10$ & $+0.28$ & yes\tabularnewline
-Deep within-site head (Section~\ref{app:deep}) & D1: E-WSPL $-$ E-CE $\mathrm{AUC}_R$ $\ge0.10$ in each cell; test difference, averaged over the four cells, $\ge-0.01$ & $0.07$--$0.24$ (one cell $<0.10$); $+0.000$ & no\tabularnewline
+Deep within-site head (Section~\ref{app:deep}) & D1: E-WSPL $-$ E-CE $\mathrm{AUC}_R$ $\ge0.10$ in each configuration; test difference, averaged over the four configurations, $\ge-0.01$ & $0.07$--$0.24$ (one configuration $<0.10$); $+0.000$ & no\tabularnewline
  & D2: E-WSPL $\mathrm{AUC}_R$ $\ge0.55$ and $\ge$ best deep baseline; test $\ge$ D-ERM $-0.01$ & $0.59$ vs $0.39$; $+0.004$ & yes\tabularnewline
 ADHD-200 & H1: WashU DiD $\ge0.10$ & $+0.30$ & yes\tabularnewline
  & R1: M $-$ P $\ge0.03$ & $0.008$ & no\tabularnewline
@@ -175,7 +175,7 @@ ADHD-200 & H1: WashU DiD $\ge0.10$ & $+0.30$ & yes\tabularnewline
  & R1 trend, LSPO, R5 & only $k=1$ & not assessable\tabularnewline
 One-class models & O-a: O1 $\mathrm{AUC}_R$ $<0.5$ in B0 & $0.52$ & no\tabularnewline
  & O-b: O3 $\mathrm{AUC}_R$ $\ge0.5$ and above O1, one-way $b=5$ & $0.25$ vs $0.50$ & no\tabularnewline
- & O3-eq: $\mathrm{AUC}_R$ $\ge0.45$ in all four cells & $0.50$--$0.54$ & yes\tabularnewline
+ & O3-eq: $\mathrm{AUC}_R$ $\ge0.45$ in all four configurations & $0.50$--$0.54$ & yes\tabularnewline
 Same institution & S-a: P\_same $\mathrm{AUC}_R$ above P\_cross & $0.55$ vs $0.20$ & yes\tabularnewline
 Published methods (per method) & G1: B0 $\mathrm{AUC}_R$ $<0.5$ at $k=2$ and $4$ & $k=4$: $0.52$--$0.58$ & no (all)\tabularnewline
  & G2: $E_{\mathrm{subj}}-\mathrm{AUC}_W$ $\ge0.10$ & Parisot $+0.41$, $+0.40$; MIDA $-0.27$ & Parisot only\tabularnewline
@@ -185,7 +185,7 @@ Published methods (per method) & G1: B0 $\mathrm{AUC}_R$ $<0.5$ at $k=2$ and $4$
 Partial confounding (Section~\ref{app:partial}) & PC1: pooled $\mathrm{AUC}_R$ falls with $\delta$; mean drop at $\delta=0.3$ $\ge0.05$, with a drop in $\ge80\%$ of repeats & $0.287$, $100\%$ & yes\tabularnewline
  & PC2: drop at $\delta=0.2$ $\ge0.03$ & $0.184$ & yes\tabularnewline
  & PC3: at $\delta=0.4$, WSPL drop $\le$ half the pooled drop; WSPL $-$ pooled test AUC $\ge-0.01$ for $\delta\le0.3$ & $0.054$ vs $0.391$; $\ge+0.001$ & yes\tabularnewline
- & PC4, PC5: weights, SI, centring and ComBat against WSPL; training-data estimates & Table~\ref{tab:partial}, Fig.~\ref{fig:partial}c & descriptive\tabularnewline
+ & PC4, PC5: weights, SI, centering and ComBat against WSPL; training-data estimates & Table~\ref{tab:partial}, Fig.~\ref{fig:partial}c & descriptive\tabularnewline
  & PC6: at $\delta=0.4$, the class-conditional projection keeps a mean drop in $\mathrm{AUC}_R$ of $\ge$ half the pooled drop, also in $\ge80\%$ of repeats; the pooled-class projection has a mean interaction in test AUC with the pooled model, relative to $\delta=0$, of $\le-0.02$, negative in $\ge80\%$ of repeats and with the specified trend over $\delta$ & $0.376$ vs $0.391$, $100\%$; $-0.023$, $70\%$ negative & first only\tabularnewline
 SRPBS MDD & H1: SWA DiD $\ge0.10$ & $+0.38$ & yes\tabularnewline
  & R1: M $-$ P $\ge0.03$ & $0.013$ & no\tabularnewline

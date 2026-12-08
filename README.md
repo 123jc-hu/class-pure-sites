@@ -4,7 +4,7 @@ English | [中文](README.zh-CN.md)
 
 Code and summary results for the manuscript
 
-> **When the site predicts the diagnosis: evaluation and mitigation of site shortcuts in neuroimaging classifiers**
+> **Evaluation and mitigation of shortcuts in neuroimaging classifiers when the site predicts the diagnosis**
 > Jincheng Hu, Ping Xie, Jiaxin Li, Sha Wang, Mengchen Liu, Guoqian Jiang (Yanshan University)
 
 When every site in a multi-site study contributes participants of a single diagnosis (class-pure sites), the site predicts the label and subject-level cross-validation rewards models that learn it. The study tests three components on resting-state fMRI from ABIDE-I, ABIDE-II, ADHD-200 and SRPBS (autism, ADHD, depression and schizophrenia):

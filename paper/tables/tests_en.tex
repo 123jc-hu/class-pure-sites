@@ -1,16 +1,16 @@
 \begin{longtable}{lllcrrrrr}
 \caption{Corrected resampled $t$-tests of the paired contrasts ($\mathrm{AUC}_W$: within-site AUC on held-out sites; $\mathrm{AUC}_R$: site-reversal AUC).}\label{tab:tests}\\
 \toprule
-Cohort & Contrast & Metric & Cell & $J$ & Mean & $n_{>0}$ & $p$ & $p_{\mathrm{Holm}}$\\
+Cohort & Contrast & Metric & Config. & $J$ & Mean & $n_{>0}$ & $p$ & $p_{\mathrm{Holm}}$\\
 \midrule
 \endfirsthead
 \toprule
-Cohort & Contrast & Metric & Cell & $J$ & Mean & $n_{>0}$ & $p$ & $p_{\mathrm{Holm}}$\\
+Cohort & Contrast & Metric & Config. & $J$ & Mean & $n_{>0}$ & $p$ & $p_{\mathrm{Holm}}$\\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-\multicolumn{9}{l}{\textit{1. Cost of class purity}}\\
+\multicolumn{9}{l}{\textit{1. Loss from class-pure training}}\\
 ABIDE-I & M $-$ P & $\mathrm{AUC}_W$ & k1 & 50 & $+0.057$ & 37 & 0.674 & 1.000\\
 ABIDE-I & M $-$ P & $\mathrm{AUC}_W$ & k2 & 50 & $+0.053$ & 40 & 0.615 & 1.000\\
 ABIDE-I & M $-$ P & $\mathrm{AUC}_W$ & k4 & 50 & $+0.028$ & 34 & 0.734 & 1.000\\
@@ -86,7 +86,7 @@ ABIDE-II & $E_{\mathrm{subj}}-\mathrm{AUC}_W$ & $\mathrm{AUC}_W$ & k2 & 50 & $+0
 ABIDE-II & abs.\ error LSPO $-$ subj. & $\mathrm{AUC}_W$ & k2 & 50 & $-0.184$ & 5 & 0.474 & 1.000\\
 ABIDE-II & abs.\ error LSPO $-$ subj. & $\mathrm{AUC}_W$ & k4 & 50 & $-0.102$ & 9 & 0.727 & 1.000\\
 ABIDE-II & M $-$ P & $\mathrm{AUC}_W$ & k1 & 50 & $+0.050$ & 35 & 0.728 & 1.000\\
-ABIDE-II & cost, $k$4 $-$ $k$1 & $\mathrm{AUC}_W$ & k4-k1 & 50 & $-0.050$ & 19 & 0.819 & 1.000\\
+ABIDE-II & loss, $k$4 $-$ $k$1 & $\mathrm{AUC}_W$ & k4-k1 & 50 & $-0.050$ & 19 & 0.819 & 1.000\\
 ABIDE-II & P, $k$4 $-$ $k$1 & $\mathrm{AUC}_R$ & k4-k1 & 50 & $+0.237$ & 50 & 0.192 & 1.000\\
 ABIDE-II & WSPL $-$ C0 & $\mathrm{AUC}_R$ & k2/b5/1w & 50 & $+0.391$ & 50 & 0.036 & 0.533\\
 ABIDE-II & WSPL $-$ C0 & $\mathrm{AUC}_W$ & k2/b5/1w & 50 & $-0.023$ & 17 & 0.799 & 1.000\\

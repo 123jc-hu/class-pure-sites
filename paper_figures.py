@@ -290,7 +290,7 @@ def fig3_evaluation():
     ax.legend(handles=[Line2D([], [], color=STD, lw=1.3, label='collection of one diagnosis'),
                        Line2D([], [], color=REF, lw=1.3, label='participants of the same diagnosis at mixed sites')],
               loc='lower center', frameon=False, fontsize=6.3, ncol=2, bbox_to_anchor=(0.48, 0.99), borderaxespad=0.1)
-    ax.set_title('c  Collections that hold one diagnosis by origin', loc='left', fontweight='bold', pad=15, x=-0.2)
+    ax.set_title('c  Collections that contribute one diagnosis', loc='left', fontweight='bold', pad=15, x=-0.2)
     save(fig, 'fig3_evaluation')
 
 
