@@ -7,5 +7,7 @@ matplotlib==3.10.8
 torch==2.10.0
 nilearn==0.14.1
 nibabel==5.5.0
+antspyx==0.6.3
+joblib==1.5.3
 neuroCombat==0.2.12
 pytest==9.1.1

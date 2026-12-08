@@ -1,72 +1,41 @@
-% Paper A, Pattern Recognition submission version.
-% single column, 10 pt Times, double spacing, margins 4.3/4.8/4.3/4.8 cm (T/R/B/L), 20-35 pages incl. refs.
-% Proofs and further results are in the separate supplement.tex (xr cross-references; compile main, supplement, main).
-\documentclass[times, review, 10pt]{elsarticle}
-\usepackage[top=4.3cm,right=4.8cm,bottom=4.3cm,left=4.8cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,array,longtable}
-% figures are drawn at 17 cm (PR full-page width) and may extend into the wide review margins
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{times}
+\usepackage[numbers,super,sort&compress]{natbib}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,array,longtable,xcolor}
+\makeatletter\renewcommand{\@makecaption}[2]{\vskip\abovecaptionskip{\small\linespread{1}\selectfont\textbf{#1.} #2\par}\vskip\belowcaptionskip}\makeatother
 \newcommand{\widefig}[1]{\makebox[\linewidth][c]{\includegraphics[width=17cm]{#1}}}
-\usepackage{etoolbox}
+\usepackage{etoolbox}\AtBeginEnvironment{table}{\linespread{1}\footnotesize}
 \usepackage{xr-hyper}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \externaldocument[][nocite]{build/supplement}[Paper_A_supplement_EN.pdf]
-\linespread{1.667}% equals setspace's \doublespacing at 10 pt
-\AtBeginEnvironment{table}{\linespread{1}\selectfont}% tables single-spaced, as in published PR articles
-% let floats share pages with text instead of leaving half-empty float pages
-\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}\setcounter{topnumber}{2}\setcounter{totalnumber}{3}
+\linespread{1.2}
+\setcounter{secnumdepth}{0}
+\AtBeginDocument{\raggedbottom}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
-\journal{Pattern Recognition}
-% title 14 pt and author names 8 pt, as the PR guide and editorial office require for the title page
-\makeatletter\patchcmd{\pprintMaketitle}{\Large\@title}{\fontsize{14}{17}\selectfont\@title}{}{\typeout{PATCHFAIL title}}\patchcmd{\pprintMaketitle}{\normalsize\elsauthors}{\footnotesize\elsauthors}{}{\typeout{PATCHFAIL authors}}\makeatother
-\pdfsuppressptexinfo=-1% do not copy the producer metadata of included figure files
+\title{When the site predicts the diagnosis: evaluation and mitigation of site shortcuts in neuroimaging classifiers}
+\author{Jincheng Hu$^{1}$, Ping Xie$^{1,2,3,*}$, Jiaxin Li$^{1}$, Sha Wang$^{1}$, Mengchen Liu$^{1}$, Guoqian Jiang$^{1,2,*}$}
+\date{}
+\pdfsuppressptexinfo=-1
 \begin{document}
-\begin{frontmatter}
-\title{When cases and controls come from different sites:\texorpdfstring{\\}{} evaluation and mitigation of site shortcuts\texorpdfstring{\\}{} in neuroimaging classifiers}
-\author[ee]{Jincheng Hu}
-\author[ee,klicn,hebei]{Ping Xie\corref{cor1}}
-\ead{pingx@ysu.edu.cn}
-\author[ee]{Jiaxin Li}
-\author[ee]{Sha Wang}
-\author[ee]{Mengchen Liu}
-\author[ee,klicn]{Guoqian Jiang\corref{cor1}}
-\ead{jiangguoqian@ysu.edu.cn}
-\cortext[cor1]{Corresponding authors.}
-\affiliation[ee]{organization={School of Electrical Engineering, Yanshan University}, city={Qinhuangdao}, postcode={066000}, country={China}}
-\affiliation[klicn]{organization={Key Laboratory of Intelligent Control and Neural Information Processing, Ministry of Education, Yanshan University}, city={Qinhuangdao}, postcode={066000}, country={China}}
-\affiliation[hebei]{organization={Hebei Key Laboratory of Intelligent Rehabilitation and Neuroregulation, Yanshan University}, city={Qinhuangdao}, postcode={066000}, country={China}}
-\begin{abstract}
-When diagnoses are associated with sites, classifiers can exploit site information and appear to generalize under subject-level cross-validation. We study class-pure data, where each training site contributes one diagnosis. Under an additive site-effect model, class-pure data separate diagnosis from site only if case and control sites have equal expected site effects, which these data cannot test. A design coefficient from site-by-class counts scales the site-effect variance of the pooled case-control contrast, whereas within-site case-control differences contain no site effect. This motivates three components: evaluation on held-out sites, bridging participants of the missing class, and a logistic loss on within-site case-control pairs. We tested each component against pre-specified criteria on resting-state fMRI from four cohorts covering autism, attention-deficit/hyperactivity disorder, major depressive disorder and schizophrenia, with the within-site area under the ROC curve (AUC) at held-out sites as reference. With one or two sites per class, subject-level cross-validation overestimated this reference by 0.37 to 0.46 on average in five cohort-disorder comparisons. Bridging participants raised the site-reversal AUC, computed on held-back opposite-class participants at training sites, more than as many same-class additions; in both autism cohorts, higher design coefficients corresponded to lower values. Linear within-site training kept the mean site-reversal AUC above 0.5 in every bridged design and lowered the mean within-site AUC relative to pooled training by at most 0.017 with five two-way bridges per site and 0.074 overall. In one autism cohort, sites holding both classes in unequal proportions produced a milder shortcut than class-pure sites, and within-site training attenuated it.
-\end{abstract}
-\begin{keyword}
-multi-site learning \sep shortcut learning \sep batch effects \sep study design \sep evaluation \sep brain disorders
-\end{keyword}
-\end{frontmatter}
+\maketitle
+\noindent{\small $^{1}$School of Electrical Engineering, Yanshan University, Qinhuangdao 066000, China. $^{2}$Key Laboratory of Intelligent Control and Neural Information Processing, Ministry of Education, Yanshan University, Qinhuangdao 066000, China. $^{3}$Hebei Key Laboratory of Intelligent Rehabilitation and Neuroregulation, Yanshan University, Qinhuangdao 066000, China. $^{*}$e-mail: pingx@ysu.edu.cn; jiangguoqian@ysu.edu.cn}
+
+\input{sections/00_abstract}
 
 \input{sections/01_intro}
-\begin{figure}[tbp]\centering\widefig{figures/fig1_designs.pdf}\caption{Training designs and workflow of the constructed experiments. (a--d)~Designs with $k=2$ sites per class; each column is one site and each figure five participants ($m=20$, $b=5$); dashed figures mark the reverse set, and $L$ is the design coefficient of Eq.~(\ref{eq:L}). The mixed reference (d) assigns no class roles and has no reverse set. (e)~Workflow shared by all constructed experiments: (1)~split the sites of a cohort; (2)~choose a training design, which sets $L$; (3)~train a replaceable classifier with the pooled loss or on within-site case-control pairs (L3); (4)~evaluate with four AUCs, each comparing a different pair of participants (Table~\ref{tab:aucs}). Dashed outlines mark sites left out of an LSPO fold; the bias is the difference between an internal estimate and $\mathrm{AUC}_W$ (Section~\ref{sec:construction}).}\label{fig:overview}\end{figure}
-\input{sections/02_related}
-\input{sections/03_theory}
-\input{sections/04_framework}
-\input{sections/05_setup}
-\input{sections/06_results}
-\input{sections/07_recommendations}
-\input{sections/08_limitations}
-\input{sections/09_conclusions}
 
-\section*{CRediT authorship contribution statement}
-\textbf{Jincheng Hu:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Visualization, Writing -- original draft. \textbf{Ping Xie:} Conceptualization, Funding acquisition, Supervision, Writing -- review \& editing. \textbf{Jiaxin Li, Sha Wang and Mengchen Liu:} Data curation, Visualization, Writing -- review \& editing. \textbf{Guoqian Jiang:} Conceptualization, Formal analysis, Supervision, Writing -- review \& editing.
-\section*{Data availability and ethics}
-ABIDE-I, ABIDE-II, ADHD-200 and the open release of SRPBS are public, de-identified data; each contributing site obtained ethics approval and informed consent, so this secondary analysis required no further approval. The SRPBS repository terms forbid redistribution of participant-level derivatives. Code and site-level summary tables: \url{https://github.com/123jc-hu/class-pure-sites}.
-\section*{Declaration of generative AI and AI-assisted technologies\\ in the manuscript preparation process}
-During the preparation of this work the authors used Claude (Anthropic) to improve the language and readability of the manuscript. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
-\section*{Acknowledgements}
-This work was supported by the National Natural Science Foundation of China (62471429). {\sloppy Data used in the preparation of this work were obtained from the DecNef Project Brain Data Repository (\url{https://bicr-resource.atr.jp/srpbsopen/}), collected as part of the Japanese Strategic Research Program for the Promotion of Brain Science (SRPBS) supported by the Japanese Advanced Research and Development Programs for Medical Innovation (AMED).\par}
+\input{sections/02_results}
+\clearpage
 
+\input{sections/03_discussion}
 
-% let reference entries break across pages; otherwise unbreakable entries leave gaps at page bottoms
-\makeatletter\patchcmd{\thebibliography}{\clubpenalty4000}{\clubpenalty0}{}{\typeout{PATCHFAIL club}}\patchcmd{\thebibliography}{\widowpenalty4000}{\widowpenalty0}{}{\typeout{PATCHFAIL widow}}\makeatother
-\bibliographystyle{elsarticle-num}
+\input{sections/04_methods}
+
+\input{sections/05_statements}
+
+\bibliographystyle{unsrtnat}
 \bibliography{refs}
-
 \end{document}

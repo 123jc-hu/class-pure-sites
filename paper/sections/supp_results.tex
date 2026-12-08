@@ -1,13 +1,12 @@
-% Supplementary Section S3 -- additional results and method details moved from the main text (2026-11-23).
 \section{Additional results}\label{app:more}
 
 Unless stated otherwise, results are for ABIDE-I with the CC200 atlas, as means over $50$ repeats.
 
-\subsection{Main designs and methods}
+\subsection{Short names of designs and models}
 
 \begin{table}[h]
 \centering
-\caption{Training data and training objective of the main designs and methods, for $k=2$, $m=20$ and $b=5$ (cases/controls contributed by each training site). Sites 1 and 2 are assigned the case role and sites 3 and 4 the control role. Rows without a direction are two-way; in the one-way rows, both arms add ten controls, at the case-role sites for C0 and at the control-role sites for S0. Pooled LR: $\ell_2$-penalized logistic regression on all training participants.}
+\caption{Training data and training objective of the main designs and models, for $k=2$, $m=20$ and $b=5$ (cases/controls contributed by each training site). Sites 1 and 2 are assigned the case role and sites 3 and 4 the control role; mixed training (M) assigns no roles. The S0, C0 and WSPL rows without a direction are two-way; in the one-way rows, both arms add ten controls, at the case-role sites for C0 and at the control-role sites for S0. Pooled LR: $\ell_2$-penalized logistic regression on all training participants.}
 \label{tab:designs}
 \setlength{\tabcolsep}{3pt}
 \makebox[\linewidth][c]{\begin{minipage}{15cm}\centering
@@ -21,7 +20,8 @@ S0, same-class additions & 25/0 & 25/0 & 0/25 & 0/25 & 100 & pooled LR\\
 C0, bridged pooled LR & 20/5 & 20/5 & 5/20 & 5/20 & 100 & pooled LR\\
 S0, one-way & 20/0 & 20/0 & 0/25 & 0/25 & 90 & pooled LR\\
 C0, one-way & 20/5 & 20/5 & 0/20 & 0/20 & 90 & pooled LR\\
-L3, bridged within-site LR & 20/5 & 20/5 & 5/20 & 5/20 & 100 & within-site pairs\\
+WSPL, bridged within-site LR & 20/5 & 20/5 & 5/20 & 5/20 & 100 & within-site pairs\\
+SI, bridged LR with site intercepts & 20/5 & 20/5 & 5/20 & 5/20 & 100 & LR, one intercept per site\\
 \bottomrule
 \end{tabular}
 \end{minipage}}
@@ -29,7 +29,9 @@ L3, bridged within-site LR & 20/5 & 20/5 & 5/20 & 5/20 & 100 & within-site pairs
 
 \subsection{Results by number of sites}
 
-Table~\ref{tab:kcurve} gives the numbers behind Figs.~\ref{fig:problem} and~\ref{fig:evaluation}a--c.
+Table~\ref{tab:kcurve} gives the numbers behind Figs.~\ref{fig:problem}c,d and~\ref{fig:evaluation}b. When $k$ increased from $1$ to $6$, class-pure training gained $0.017$ in mean $\mathrm{AUC}_W$, with increases in $25$ of $50$ repeats, and mixed training lost $0.025$, with decreases in $36$ repeats; the $\mathrm{AUC}_R$ was higher at $k=6$ in all $50$ repeats. When $n$ increased from $20$ to $80$ at $k=2$, the $\mathrm{AUC}_W$ rose in $45$ repeats with mixed and in $30$ repeats with class-pure training, and the $\mathrm{AUC}_R$ fell in $36$ repeats.
+
+The composition of the training sites changed with $k$ and $n$, as a post hoc check of the sampled sites showed. At $k=1$, both training sites came from the four largest sites, because only these could supply $40$ participants of one class; at $k=6$, all $12$ sites of the training pool contributed, and the four largest accounted for $33\%$ of the participants of mixed training. At $n=80$, all repeats used the four largest sites, which accounted for $35\%$ of the training participants at $n=20$. Mixed and class-pure training always used the same sites within a setting, so their difference is not affected, whereas changes of either design across settings combine the number of sites, their composition and the number of participants per site.
 
 \begin{table}[h]
 \centering
@@ -50,15 +52,24 @@ $E_{\mathrm{LSPO}}$ (MAE) & n.a. & 0.523 (0.161) & 0.584 (0.115) & 0.592 (0.090)
 \end{tabular}
 \end{table}
 
-\subsection{Methods that use only class-pure data}
+\subsection{Site identification from connectivity}
 
-\emph{Methods.} Tuning by LSPO instead of subject-level folds; removal of the subspace spanned by site means (nuisance attribute projection, NAP); per-site standardization; and group distributionally robust optimization (Group DRO) with one group per site~\cite{sagawa2020}, compared with ERM trained by the same gradient optimizer.
-
-\emph{Results.} None of these methods materially reduced the measured shortcut (Fig.~\ref{fig:methods}, Table~\ref{tab:methods}). LSPO tuning and NAP changed the $\mathrm{AUC}_W$ by less than $0.002$ and the $\mathrm{AUC}_R$ by less than $0.005$ at every $k$. Per-site standardization produced an AUC of exactly $0.500$ on every metric in every repeat: when each site holds one class, subtracting the site mean also subtracts the class mean. Group DRO differed from ERM by $-0.001$ ($k=2$) and $+0.000$ ($k=4$) in $\mathrm{AUC}_R$, also with a larger step size. The site shortcut already drove every group's training loss to $0.01$--$0.04$, so the group weights stayed close to uniform: the largest weight was $0.28$ against a uniform $0.25$ at $k=2$, and $0.17$ against $0.125$ at $k=4$ (Fig.~\ref{fig:gdro}).
+A multinomial logistic regression identified the site from the connectivity features with a balanced accuracy of $0.72$ to $0.92$ among all participants, $0.55$ to $0.91$ among controls only and $0.49$ to $0.90$ among cases only, far above the values obtained with permuted site labels (Fig.~\ref{fig:siteid}). Site information is thus present within each diagnosis and does not arise from differences in case proportions between sites.
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=10cm]{figures/fig_gdro.pdf}
+\includegraphics[width=10cm]{figures/figS_siteid.pdf}
+\caption{Sites are identifiable from connectivity. Balanced accuracy of a multinomial logistic regression that predicts the site, using all participants (grey), controls only (aqua) or cases only (gold); black dots are $100$ runs with permuted site labels, and dashed lines mark chance, $1/S$ for the $S$ sites of a subset.}
+\label{fig:siteid}
+\end{figure}
+
+\subsection{Approaches that use only class-pure data}
+
+None of the four approaches materially reduced the measured shortcut (Fig.~\ref{fig:methods}d, Table~\ref{tab:methods}). Selection of the penalty by LSPO and the projection of the site differences within each diagnosis changed the $\mathrm{AUC}_W$ by less than $0.002$ and the $\mathrm{AUC}_R$ by less than $0.005$ at every $k$. Per-site standardization produced an AUC of exactly $0.500$ on every metric in every repeat: when each site holds one class, subtracting the site mean also subtracts the class mean. Group DRO differed from ERM by $-0.001$ ($k=2$) and $+0.000$ ($k=4$) in $\mathrm{AUC}_R$, also with a larger step size. The site shortcut had already driven the final training loss of every group below $0.15$, against $\log 2\approx0.69$ for a constant score, so the group weights stayed close to uniform: the largest weight of a repeat averaged $0.284$ at $k=2$ and $0.169$ at $k=4$, against uniform weights of $0.250$ and $0.125$ (Fig.~\ref{fig:gdro}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=10cm]{figures/figS_gdro.pdf}
 \caption{Group DRO with one group per site on class-pure training data (ABIDE-I, CC200, $n=40$). (a)~Final weight of each group in each repeat; blue lines mark uniform weights $1/(2k)$. (b)~Final training loss of each group, on a logarithmic scale; black lines are medians and the dashed line is the loss $\log 2$ of a constant score. Each dot is one group in one of $50$ repeats.}
 \label{fig:gdro}
 \end{figure}
@@ -72,7 +83,7 @@ $E_{\mathrm{LSPO}}$ (MAE) & n.a. & 0.523 (0.161) & 0.584 (0.115) & 0.592 (0.090)
 Method & $\Delta$ $\mathrm{AUC}_W$ & $\Delta$ $\mathrm{AUC}_R$\\
 \midrule
 LSPO tuning & $+0.001$ & $+0.004$\\
-NAP (site-mean subspace removed) & $-0.001$ & $+0.002$\\
+Projection of within-diagnosis site differences & $-0.001$ & $+0.002$\\
 Per-site standardization & all AUCs $=0.500$ & --\\
 Group DRO (group $=$ site)$^{\dagger}$ & $+0.000$ & $-0.001$\\
 \bottomrule
@@ -81,70 +92,99 @@ Group DRO (group $=$ site)$^{\dagger}$ & $+0.000$ & $-0.001$\\
 
 \subsection{One-class models}
 
-\emph{Methods.} O1 is a Ledoit--Wolf Mahalanobis distance to the mean of the training controls in a $30$-component principal subspace; O2 is a one-class support vector machine; O3 is the O1 distance measured from the mean of the controls at the participant's own site, with half of the controls at each test site used as its reference and excluded from evaluation. A variant, O3-eq, uses five reference controls at every training site.
+The three one-class models are denoted O1 for the Mahalanobis distance from the mean of all training controls, O2 for the one-class support vector machine and O3 for the distance from the mean of the controls at the participant's own site. We had predicted, before running them, that O1 would rank the reverse set below chance and that O3 would not. Neither prediction held. O1 and O2 had values of $\mathrm{AUC}_W$ of only $0.50$ and $0.55$ and values of $\mathrm{AUC}_R$ near $0.5$. Their scores therefore showed little case-control discrimination under either pairing, and these values do not show whether site information was encoded. O3 had an $\mathrm{AUC}_W$ of $0.51$, and its $\mathrm{AUC}_R$ fell to $0.18$--$0.31$ in the bridged designs, because a case site had only five bridging controls to estimate its reference whereas a control site had twenty. In the variant O3-eq, in which every training site used five reference controls, the $\mathrm{AUC}_R$ rose to $0.50$--$0.54$ in all four cells, as a check specified before it was run required. The one-class models O1 and O2 thus avoided a low $\mathrm{AUC}_R$ only by giving up discrimination, and normative calibration requires enough controls at every site.
 
-\emph{Results.} We had predicted, before running them, that O1 would rank the reverse set below chance and that O3 would not. Neither prediction held. O1 and O2 had values of $\mathrm{AUC}_W$ of only $0.50$ and $0.55$ and values of $\mathrm{AUC}_R$ near $0.5$. Their scores therefore showed little case-control discrimination under either pairing, and these values do not show whether site information was encoded. O3 had an $\mathrm{AUC}_W$ of $0.51$, and its $\mathrm{AUC}_R$ fell to $0.18$--$0.31$ in the bridged designs, because a case site had only five bridging controls to estimate its reference whereas a control site had twenty. In the variant O3-eq, in which every training site used five reference controls, the $\mathrm{AUC}_R$ rose to $0.50$--$0.54$ in all four cells, as a check specified before it was run required. One-class training thus avoided the shortcut only by learning no diagnostic signal, and normative calibration requires enough controls at every site.
+\subsection{Cross-class bridging, allocation and the design coefficient}
 
-\subsection{Same-institution designs}
+Same-class additions require each site to supply $m+b$ participants of its own class, which limited the number of feasible repeats shown in Fig.~\ref{fig:bridging}b. Across the eight ABIDE-I configurations, the advantage of cross-class bridging in $\mathrm{AUC}_R$ rose with the relative reduction in $L$, $1-L_{\mathrm{C0}}/L_{\mathrm{pure}}$, which ranged from $0.17$ for one-way bridging with $b=2$ at $k=2$ to $0.89$ for two-way bridging with $b=5$ at $k=4$; the rank correlation was $0.99$ in this post hoc analysis.
 
-\emph{Methods.} LEUVEN, UCLA and UM each contributed two collections. In each repeat, one collection of each institution supplied only cases and the other only controls, $13$ participants per collection. This design was compared with $13$ per site from three other case-only and three other control-only sites, and with both classes drawn from all six collections. Test sites were drawn from the remaining sites.
-
-\emph{Results.} With collections from the same institution, the $\mathrm{AUC}_R$ was $0.55$ instead of $0.20$, higher in all $50$ repeats, and the $\mathrm{AUC}_W$ was $0.64$ instead of $0.57$, $0.02$ below a design in which both collections held both classes (Fig.~\ref{fig:sameinst}). Across the three institutions, the pair of collections that was easiest to distinguish had the lowest $\mathrm{AUC}_R$: LEUVEN's two collections could be distinguished with an AUC of $0.98$ and its $\mathrm{AUC}_R$ was $0.27$; for UM these values were $0.74$ and $0.59$, and for UCLA $0.53$ and $0.68$. With three institutions this pattern is descriptive. It is consistent with the theory once site effects are allowed to be correlated: the site term becomes $\sum_{s,t}c_sc_t\operatorname{Cov}(u_s,u_t)$, and two collections whose site effects are positively correlated, for example through a shared scanner, and that enter with opposite classes contribute a negative cross term.
+Fig.~\ref{fig:allocation} compares the two allocations of a fixed number of bridging participants. The pre-specified criterion concerned two-way bridging at $k=4$, where even allocation lowered $L$ by $0.056$ and raised the $\mathrm{AUC}_R$ by $0.040$ (CC200) and $0.037$ (Harvard-Oxford). In the other three configurations, even allocation lowered $L$ by only $0.02$ to $0.04$ and raised the $\mathrm{AUC}_R$ by $0.000$ to $0.028$.
 
 \begin{figure}[tbp]
 \centering
-\widefig{figures/fig_sameinst.pdf}
-\caption{Class-pure collections taken from the same institution carry less site shortcut than collections from different institutions (ABIDE-I, CC200; $39$ participants per class from three institutions, LEUVEN, UCLA and UM, or from six other sites). (a)~$\mathrm{AUC}_W$ and (b)~$\mathrm{AUC}_R$ when cases and controls come from different institutions (red), from two collections of the same institution (blue), or from both collections with both classes (grey; no reverse set). Dots are single repeats ($50$), large markers are means. (c)~For each institution, the AUC with which its two collections can be told apart from their connectivity, against the $\mathrm{AUC}_R$ of its participants in the same-institution design; three points, shown descriptively.}
-\label{fig:sameinst}
+\includegraphics[width=10cm]{figures/figS_allocation.pdf}
+\caption{Spreading the bridging participants evenly over the sites retains less of the shortcut than concentrating them on half of the sites (ABIDE-I, pooled training, average of $b=5$ per bridged site). Paired differences in $\mathrm{AUC}_R$, computed on the same reverse-set participants for both allocations; circles CC200, squares Harvard-Oxford, light blue one-way and dark blue two-way bridging. Small dots are single repeats, large markers are means.}
+\label{fig:allocation}
+\end{figure}
+
+\subsection{Same-institution designs}
+
+Fig.~\ref{fig:bridging}d gives the main comparison. Across the three institutions, the pair of collections that was easiest to distinguish had the lowest $\mathrm{AUC}_R$ (Fig.~\ref{fig:institutions}): LEUVEN's two collections could be distinguished with an AUC of $0.98$ and its $\mathrm{AUC}_R$ was $0.27$; for UM these values were $0.74$ and $0.59$, and for UCLA $0.53$ and $0.68$. With three institutions this pattern is descriptive. It is consistent with the theory once site effects are allowed to be correlated: the site term becomes $\sum_{s,t}c_sc_t\operatorname{Cov}(u_s,u_t)$, and two collections whose site effects are positively correlated, for example through a shared scanner, and that enter with opposite classes contribute a negative cross term.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=8.5cm]{figures/figS_institutions.pdf}
+\caption{Collections of one institution that are easier to tell apart retain more of the shortcut (ABIDE-I, same-institution design). For each institution, the AUC with which its two collections can be told apart from their connectivity, against the $\mathrm{AUC}_R$ of its participants; three points, shown descriptively.}
+\label{fig:institutions}
+\end{figure}
+
+\subsection{Within-site and pooled training as bridging participants are added}
+
+Fig.~\ref{fig:tradeoff} traces both measures in ABIDE-I as the number of bridging participants increases. The $\mathrm{AUC}_R$ of pooled training approached $0.5$ only where bridging participants made up one third of the training participants of each site, at $k=2$ with $b=10$ and at $k=4$ with $b=5$ under two-way bridging, with $0.49$ and $0.52$. The $\mathrm{AUC}_R$ of WSPL varied little, so its gain mirrored how much of the shortcut pooled training retained. In a post hoc analysis of the eight configurations with $b\in\{2,5\}$ in each ABIDE cohort, the gain increased with $L$, with rank correlations of $0.99$ in ABIDE-I and $0.97$ in ABIDE-II. In every configuration of Fig.~\ref{fig:within}, the $2.5$th to $97.5$th percentile range of the difference in $\mathrm{AUC}_W$ included zero, so the costs are shifts of the mean rather than losses in every repeat.
+
+\begin{figure}[tbp]
+\centering
+\widefig{figures/figS_tradeoff.pdf}
+\caption{Discrimination at held-out sites against site reversal as bridging participants are added (ABIDE-I, CC200, means over $50$ repeats). Labels give the number $b$ of bridging participants per bridged site; $b=0$ is class-pure training, on which WSPL is undefined. The dashed line marks chance for $\mathrm{AUC}_R$.}
+\label{fig:tradeoff}
 \end{figure}
 
 \subsection{Mixing the within-site and pooled objectives}
 
-We mixed the two objectives as $(1-\lambda)\,\ell_{\mathrm{pair}}+\lambda\,\ell_{\mathrm{CE}}$ and traced $\lambda$ from $0$ (L3) to $1$ (C0) on the same training data. At $k=2$, $b=5$, one-way, moving from $\lambda=0$ to $\lambda=0.1$ lowered the $\mathrm{AUC}_R$ from $0.603$ to $0.328$ while raising the $\mathrm{AUC}_W$ by only $0.016$, and larger $\lambda$ changed little (Fig.~\ref{fig:lambda}a,b). When $\lambda$ was selected by the within-site pair AUC in inner folds, $\lambda=0$ was the most frequent choice but was chosen in only $41\%$ of repeats, and the selected models had values of $\mathrm{AUC}_R$ $0.05$--$0.18$ below L3 in the four $b=5$ cells. When $\lambda$ was selected by subject-level folds, $\lambda=0$ was chosen in $1\%$ of repeats (Fig.~\ref{fig:lambda}c). The pre-specified criteria W1 and W2 were not met (Table~\ref{tab:criteria}).
+The weight $\lambda$ of the pooled loss runs from $0$, the objective of WSPL, to $1$, the objective of pooled training. At $k=2$, $b=5$, one-way, moving from $\lambda=0$ to $\lambda=0.1$ lowered the $\mathrm{AUC}_R$ from $0.603$ to $0.328$ while raising the $\mathrm{AUC}_W$ by only $0.016$, and larger $\lambda$ changed little (Fig.~\ref{fig:lambda}a,b). When $\lambda$ was selected by $\widetilde{\mathrm{AUC}}_W$ in inner folds, $\lambda=0$ was the most frequent choice but was chosen in only $83$ of $200$ selections, and the selected models had values of $\mathrm{AUC}_R$ $0.05$--$0.18$ below WSPL in the four $b=5$ cells. When $\lambda$ was selected by the subject-level AUC on the same inner folds and fits, $\lambda=0$ was chosen in $1\%$ of repeats (Fig.~\ref{fig:lambda}c). The pre-specified criteria W1 and W2 were not met (Table~\ref{tab:criteria}).
 
 \begin{figure}[tbp]
 \centering
-\widefig{figures/fig_lambda.pdf}
-\caption{Admitting even a small weight of the pooled cross-entropy brings the shortcut back, and tuning does not reliably avoid it (ABIDE-I, CC200, $b=5$). The objective is $(1-\lambda)\,\ell_{\mathrm{pair}}+\lambda\,\ell_{\mathrm{CE}}$, so $\lambda=0$ is L3 and $\lambda=1$ is C0; marker color runs from blue ($\lambda=0$) to red ($\lambda=1$). (a)~$\mathrm{AUC}_R$ and (b)~$\mathrm{AUC}_W$ against $\lambda$, means over $50$ repeats; solid lines $k=2$, dashed lines $k=4$, light grey one-way and dark grey two-way bridging. (c)~Distribution of the $\lambda$ selected in inner folds, pooled over the four cells, when selection maximizes the within-site pair AUC (blue) or the subject-level AUC (red).}
+\widefig{figures/figS_lambda.pdf}
+\caption{Admitting even a small weight of the pooled cross-entropy brings the shortcut back, and tuning does not reliably avoid it (ABIDE-I, CC200, $b=5$). The objective is $(1-\lambda)\,\ell_{\mathrm{pair}}+\lambda\,\ell_{\mathrm{CE}}$, so $\lambda=0$ is WSPL and $\lambda=1$ is pooled training; marker color runs from blue ($\lambda=0$) to red ($\lambda=1$). (a)~$\mathrm{AUC}_R$ and (b)~$\mathrm{AUC}_W$ against $\lambda$, means over $50$ repeats; solid lines $k=2$, dashed lines $k=4$, light grey one-way and dark grey two-way bridging. (c)~Distribution of the $\lambda$ selected in inner folds, pooled over the four cells, when selection maximizes $\widetilde{\mathrm{AUC}}_W$ (blue) or the subject-level AUC (red).}
 \label{fig:lambda}
 \end{figure}
 
-\subsection{Natural class-pure collections}
+\subsection{Collections that hold one diagnosis by origin}
 
-For KUL\_3, the AUC of its cases against mixed-site controls fell from $0.754$ under subject-level cross-validation to $0.430$ under leave-one-site-out evaluation, while that of mixed-site cases fell from $0.701$ to $0.677$, so that $\mathrm{DiD}=+0.30$, with a mean over repeats of $+0.299$ [$0.240$, $0.346$]; this AUC analysis is exploratory, added after the pre-specified analysis of sensitivity. For WashU the AUCs fell from $0.695$ to $0.305$ and from $0.591$ to $0.505$, giving a pre-specified DiD of $+0.304$ [$0.276$, $0.343$], and the DiD was $+0.29$ to $+0.33$ for males only, ages $7$--$13$, or separate Peking collections. Pittsburgh holds $92$ controls and $4$ cases; its AUCs fell from $0.802$ to $0.205$ and from $0.588$ to $0.495$, a DiD of $+0.50$ [$0.48$, $0.52$].
+The additional drop of Fig.~\ref{fig:evaluation}c is a difference in differences (DiD), the drop of the collection minus that of the mixed-site reference group. Its ranges describe variation over repeated subject-level fold assignments with the split by site fixed, not over samples of sites.
 
-\subsection{Published multi-site methods: results and implementation}
+For KUL\_3, the AUC of its cases against mixed-site controls fell from $0.754$ under subject-level cross-validation to $0.430$ under leave-one-site-out evaluation, while that of mixed-site cases fell from $0.701$ to $0.677$, so that $\mathrm{DiD}=+0.30$, with a mean over repeats of $+0.299$ [$0.240$, $0.346$]; this AUC analysis is exploratory; the pre-specified endpoint for KUL\_3 was the sensitivity for cases. For WashU the AUCs fell from $0.695$ to $0.305$ and from $0.591$ to $0.505$, giving a pre-specified DiD of $+0.304$ [$0.276$, $0.343$], and the DiD was $+0.29$ to $+0.33$ for males only, ages $7$--$13$, or separate Peking collections. Pittsburgh holds $92$ controls and $4$ cases; its AUCs fell from $0.802$ to $0.205$ and from $0.588$ to $0.495$, a DiD of $+0.50$ [$0.48$, $0.52$].
 
-Fig.~\ref{fig:published} shows the results summarized in Section~\ref{sec:res-pureonly}. In both settings, the unlabeled features of the test-site participants entered the fit, so both settings are transductive with respect to the test sites; no test labels were used. In the original setting, the reverse set also entered training without labels, and both methods had higher values of $\mathrm{AUC}_R$, up to $0.58$, plausibly because these participants acted as unlabeled bridges; this post hoc comparison also changes the pool size, the feasible MIDA dimension and the scoring. For the MIDA pipeline, subject-level cross-validation of B0 at $k=2$ gave $0.35$, below chance and below its $\mathrm{AUC}_W$ of $0.52$ (Fig.~\ref{fig:published}d), so its internal estimate erred in the opposite direction; we did not examine the cause.
+\subsection{Published multi-site methods in two settings}
 
-We ported the TensorFlow code of the population graph network~\cite{parisot2018} line by line to PyTorch, fitted its recursive feature elimination on the training participants only, and used the Harvard-Oxford atlas of the original paper. We implemented the MIDA pipeline~\cite{kunda2023} after the authors' code, with the same hyperparameter grid. Before the main runs, each method reproduced its published ABIDE-I accuracy within three percentage points, a margin fixed in advance: $69.2\%$ against $70.4\%$, and $71.9\%$ against $73.0\%$; the second value used the five phenotypes of the original pipeline. The MIDA pipeline departed from the original in two respects. It received only age and sex as phenotypes, with which its accuracy was $69.5\%$, because full-scale IQ carries diagnostic information and eye status during the scan is set by the acquisition protocol and therefore identifies the site. Its MIDA dimension was searched only over values not larger than the number of participants in the fit; $h=300$ was unavailable in $32$ of $50$ B0 repeats when the reverse set was kept out of training. To score the reverse set after training, we projected it with the learned MIDA kernel, centered with the column means of the fitted kernel, and attached its nodes to the trained graph by the original edge rules followed by one forward pass; this out-of-sample scoring is our extension of the authors' code. Full results are in Table~\ref{tab:published}.
+Fig.~\ref{fig:published} extends Fig.~\ref{fig:methods}a--c by the original transductive setting and by bridging.
+
+\begin{figure}[tbp]
+\centering
+\widefig{figures/figS_published.pdf}
+\caption{Two published multi-site methods under two settings and with bridging (ABIDE-I, $n=40$; population graph network with the Harvard-Oxford atlas, MIDA pipeline and logistic regression with CC200). Red: class-pure training with the reverse set kept out of training, as in a real class-pure collection. Grey, hollow: class-pure training in the original transductive setting, in which the reverse set entered training without labels. Blue: pooled training with two-way bridging and $b=5$. (a, b)~$\mathrm{AUC}_R$ at $k=2$ and $k=4$; the shaded region lies below chance. (c)~$\mathrm{AUC}_W$ at $k=2$; black lines mark the same method after mixed training. (d)~Subject-level five-fold cross-validation (red) and $\mathrm{AUC}_W$ (blue) of class-pure training at $k=2$; bold numbers are mean differences. Logistic regression is inductive. Numbers above the dots are means; dots are single repeats ($50$).}
+\label{fig:published}
+\end{figure}
+
+In the original setting, the reverse set, on average $170$ participants at $k=2$ and $266$ at $k=4$, also entered training without labels, and both methods had higher values of $\mathrm{AUC}_R$, up to $0.58$ for the class-pure design B0, plausibly because these participants acted as unlabeled bridges; this post hoc comparison also changes the pool size, the feasible MIDA dimension and the scoring. For the MIDA pipeline, subject-level cross-validation of B0 at $k=2$ gave $0.35$, below chance and below its $\mathrm{AUC}_W$ of $0.52$ (Fig.~\ref{fig:published}d), so its internal estimate erred in the opposite direction.
+
+The limit on the MIDA dimension applied often. With the reverse set kept out of training, the largest value of the grid, $h=300$, exceeded the number of participants in the fit in $32$ of $50$ B0 repeats, at $k=2$ and $k=4$ alike. Table~\ref{tab:published} gives the full results.
 
 \subsection{Replication in ABIDE-II and ADHD-200}
 
-Fig.~\ref{fig:replication} shows the distributions underlying the ABIDE-II and ADHD-200 columns of Table~\ref{tab:replication-main}.
+Fig.~\ref{fig:replication} shows the distributions underlying the ABIDE-II and ADHD-200 columns of Table~\ref{tab:summary}. The loss from class-pure training reached its threshold of $0.03$ in ABIDE-II and SZ, where mixed training on all available sites had an $\mathrm{AUC}_W$ of $0.68$ and $0.75$, and not in ADHD-200 and MDD, with $0.51$ and $0.58$. Where the classes are hard to separate even with mixed training, class-pure training has little discrimination to lose; this explanation is post hoc.
 
 \begin{figure}[!htbp]
 \centering
-\widefig{figures/fig_replication.pdf}
-\caption{Replication on ABIDE-II (Gordon atlas, $n=20$; top row) and on ADHD-200 (CC200, $n=20$, only $k=1$; bottom row); on ADHD-200 the purity-cost criterion was not met. (a, d)~$\mathrm{AUC}_W$ of P (red) and M (grey) and $\mathrm{AUC}_R$ of P (hollow markers, dashed line). (b, e)~Estimates from training data against $\mathrm{AUC}_W$ on new sites, for subject-level cross-validation (red) and LSPO (blue), which requires $k\ge2$. (c, f)~$\mathrm{AUC}_R$ of C0 (red) and L3 (blue) in each bridged cell; no arrow is drawn where the two differ by less than $0.04$. Dots are single repeats, large markers are means, and dashed lines mark chance or $y=x$.}
+\widefig{figures/figS_replication.pdf}
+\caption{Replication on ABIDE-II (Gordon atlas, $n=20$; top row) and on ADHD-200 (CC200, $n=20$, only $k=1$; bottom row). (a, d)~$\mathrm{AUC}_W$ of class-pure (red) and mixed training (grey) and $\mathrm{AUC}_R$ of class-pure training (hollow markers, dashed line). (b, e)~Estimates from training data against $\mathrm{AUC}_W$ on new sites, for subject-level cross-validation (red) and LSPO (blue), which requires $k\ge2$. (c, f)~$\mathrm{AUC}_R$ of pooled training (red) and WSPL (blue) in each bridged configuration; no arrow is drawn where the two differ by less than $0.04$. Dots are single repeats, large markers are means, and dashed lines mark chance or $y=x$.}
 \label{fig:replication}
 \end{figure}
 
 \section{SRPBS cohort}\label{app:srpbs}
 
-\paragraph{Data and preprocessing} We used the open release of the SRPBS database~\cite{tanaka2021}, obtained from the DecNef Project Brain Data Repository. Each site used one acquisition protocol, except ATT and ATV, which used two each and were treated as one site each. After removing the first four volumes, we applied rigid motion correction (ANTs), registered the N4-corrected T1-weighted image nonlinearly (SyN) to the MNI ICBM152 2009 template, registered the mean EPI rigidly to the T1-weighted image, and resampled all volumes to a $3$\,mm grid in a single interpolation. Nuisance regression included $24$ motion parameters and the mean white-matter and cerebrospinal-fluid signals, together with linear detrending and $0.01$ to $0.1$\,Hz band-pass filtering in one step; the global signal was not regressed. Region time series were extracted with the $190$ regions of the Athena version of the CC200 atlas. Participants were excluded for a mean framewise displacement above $0.3$\,mm or more than $20\%$ of frames above $0.5$\,mm, and for coverage: regions in which more than $5\%$ of the retained participants had less than half of their voxels inside the field of view were removed, leaving $178$ regions, and participants with insufficient coverage in a remaining region were excluded. The same pipeline and exclusions are used in a companion study on the same data.
-
-\paragraph{Sites} Table~\ref{tab:srpbs-sites} lists the participants after quality control. Each comparison uses only the healthy controls and the target diagnosis. Sites with at least $10$ participants of each class were used as mixed sites; HKH, with $8$ controls and $7$ MDD patients, was excluded. A case site must provide $n+b=25$ cases. In MDD, the case site was therefore COI, HUH or UTO and the control site any other mixed site, giving $12$ ordered pairs and $60$ repeats; in SZ, the case site was KTT, KUT or UTO, giving $9$ ordered pairs and $63$ repeats. The remaining mixed sites served as test sites.
+\paragraph{Sites} Table~\ref{tab:srpbs-sites} lists the participants of each site after quality control. The case-role site was COI, HUH or UTO in MDD and KTT, KUT or UTO in SZ, the sites with at least the $n+b=25$ cases that bridging required.
 
 \begin{table}[h]
 \centering
-\caption{SRPBS participants after quality control and the role of each site in the two comparisons. Mixed: both classes, used for construction and testing; controls only: contributes only controls to the comparison.}
+\caption{SRPBS participants after quality control and the role of each site in the two comparisons. Mixed: at least $10$ participants of each class, used for construction and testing; controls only: contributes only controls to the comparison. ATT and ATV each used two acquisition protocols, every other site one.}
 \label{tab:srpbs-sites}
 \begin{tabular}{lrrrll}
 \toprule
 Site & Controls & MDD & SZ & MDD comparison & SZ comparison\\
 \midrule
-ATT & 12 & 0 & 0 & controls only & controls only\\
+ATT & 12 & 0 & 0 & excluded & excluded\\
 ATV & 39 & 0 & 0 & controls only & controls only\\
 CIN & 36 & 0 & 0 & controls only & controls only\\
 COI & 87 & 48 & 0 & mixed & controls only (primary target)\\
@@ -159,7 +199,7 @@ UTO & 92 & 59 & 35 & mixed & mixed\\
 \end{tabular}
 \end{table}
 
-\paragraph{Natural collections} Table~\ref{tab:srpbs-did} gives the DiD for the primary targets, fixed by size before any result was computed, and for the other control-only sites with at least $30$ controls. For SWA, the patients were ranked above the SWA controls in $87\%$ of pairs under subject-level cross-validation but in only $33\%$ under leave-one-site-out evaluation. For COI, the corresponding values were $94\%$ and $81\%$; the COI controls were older than the patients, with a median age of $48$ years against $27$ to $38$ years at the mixed sites, but restricting all groups to the overlapping age range left the DiD unchanged.
+\paragraph{Natural collections} Table~\ref{tab:srpbs-did} gives the DiD for the primary targets, fixed by size before these comparisons were run, and for the other control-only sites with at least $30$ controls. For SWA, the patients were ranked above the SWA controls in $87\%$ of pairs under subject-level cross-validation but in only $33\%$ under leave-one-site-out evaluation. For COI, the corresponding values were $94\%$ and $81\%$; the COI controls were older than the participants of the four mixed sites, with a median age of $48$ years against medians of $27$ to $38$ years, but restricting all groups to the overlapping age range left the DiD unchanged.
 
 \begin{table}[h]
 \centering
@@ -189,4 +229,4 @@ SZ & COI, primary & $0.125$ & $0.094$ & $+0.03$ [$0.02$, $0.05$]\\
 \end{tabular}
 \end{table}
 
-\paragraph{Constructed designs} With one site per class, the class-pure model P ranked the reverse set almost entirely by site, with an $\mathrm{AUC}_R$ of $0.03$ in MDD and $0.04$ in SZ, and subject-level cross-validation estimated its AUC at $0.98$ in both disorders against $\mathrm{AUC}_W$ of $0.55$ and $0.61$. With $b=5$, L3 raised $\mathrm{AUC}_R$ to $0.63$ with one-way and $0.64$ with two-way bridging in MDD and to $0.68$ and $0.70$ in SZ, against $0.07$ to $0.22$ for C0, at a cost in $\mathrm{AUC}_W$ of $0.027$ and $0.014$ in MDD and $0.044$ and $0.017$ in SZ. With $b=2$, the $\mathrm{AUC}_R$ of L3 was $0.59$ to $0.62$ and that of C0 at most $0.09$, at a cost in $\mathrm{AUC}_W$ of $0.032$ with one-way and $0.022$ with two-way bridging in MDD and $0.074$ and $0.046$ in SZ.
+\paragraph{Constructed designs} With one site per class, the class-pure model P ranked the reverse set almost entirely by site, with an $\mathrm{AUC}_R$ of $0.03$ in MDD and $0.04$ in SZ, and subject-level cross-validation estimated its AUC at $0.98$ in both disorders against $\mathrm{AUC}_W$ of $0.55$ and $0.61$. With $b=5$, WSPL raised $\mathrm{AUC}_R$ to $0.63$ with one-way and $0.64$ with two-way bridging in MDD and to $0.68$ and $0.70$ in SZ, against $0.07$ to $0.22$ for C0, at a cost in $\mathrm{AUC}_W$ of $0.027$ and $0.014$ in MDD and $0.044$ and $0.017$ in SZ. With $b=2$, the $\mathrm{AUC}_R$ of WSPL was $0.59$ to $0.62$ and that of C0 at most $0.09$, at a cost in $\mathrm{AUC}_W$ of $0.032$ with one-way and $0.022$ with two-way bridging in MDD and $0.074$ and $0.046$ in SZ.

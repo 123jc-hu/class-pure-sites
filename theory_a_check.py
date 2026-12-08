@@ -25,10 +25,12 @@ def Lval(k,m,u,v):
 print('Cor2a equal(2.5,2.5)',Lval(1,2,2.5,2.5),'int near-equal(3,2)',Lval(1,2,3,2),'unequal(4,1)',Lval(1,2,4,1))
 # Cor 2a: grid check inside budget B<=2km that equal split is optimal (real)
 k,m=3,10
-worst=0
-for B in np.linspace(0,2*k*m,31):
-    t_=B/k; us=np.linspace(0,t_,401); Ls=[Lval(k,m,u,t_-u) for u in us]; worst=max(worst,min(Ls)-Lval(k,m,t_/2,t_/2))
-print('Cor2a grid: min_L - L_equal (should be >= -1e-15):',worst)
+# Smallest excess of any unequal split over the equal split; the equal split itself is excluded.
+worst=np.inf
+for B in np.linspace(0,2*k*m,31)[1:]:
+    t_=B/k; us=np.linspace(0,t_,401); us=us[np.abs(us-t_/2)>1e-12]
+    worst=min(worst,min(Lval(k,m,u,t_-u) for u in us)-Lval(k,m,t_/2,t_/2))
+print('Cor2a grid: min over unequal splits of L - L_equal (should be > 0):',worst)
 # Prop 3: fixed-effects OLS slope (scalar feature) == weighted within-site mean differences
 S=5; a=rng.integers(0,6,S); t=rng.integers(1,6,S); a[0]=0  # site 0 pure TD
 x=[];y=[];g=[]

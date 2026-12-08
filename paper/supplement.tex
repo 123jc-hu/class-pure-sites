@@ -1,5 +1,3 @@
-% Supplementary Material of Paper A (separate file; not counted in the main-text page limit).
-% Cross-references to the main text use xr: compile main.tex first, then this file, then main.tex again.
 \documentclass[11pt]{article}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{times}
@@ -15,18 +13,18 @@
 \newtheorem{proposition}{Proposition}
 \renewcommand{\theproposition}{S\arabic{proposition}}
 \renewcommand{\theequation}{S\arabic{equation}}
-\title{Supplementary Material for ``When cases and controls come from different sites: evaluation and mitigation of site shortcuts in neuroimaging classifiers''}
+\title{Supplementary Information for ``When the site predicts the diagnosis: evaluation and mitigation of site shortcuts in neuroimaging classifiers''}
 \date{}
-\pdfsuppressptexinfo=-1% do not copy the producer metadata of included figure files
+\pdfsuppressptexinfo=-1
 \begin{document}
 \maketitle
-\noindent Section, figure and table numbers without the prefix S refer to the main text.
+\noindent Figure, table, equation and proposition numbers without the prefix S refer to the main text, whose Methods describe all procedures. Tables use the short names of Table~\ref{tab:designs} for the designs and models.
 
 \input{sections/supp_a}
 \input{sections/supp_results}
 \input{sections/supp_partial}
 \input{sections/supp_b}
 
-\bibliographystyle{elsarticle-num}
+\bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}

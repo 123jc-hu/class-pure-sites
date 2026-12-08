@@ -10,8 +10,8 @@ FAMILY = {1: ('Cost of class purity', '纯类代价'), 2: ('Evaluation', '评估
           6: ('Replication', '复现')}
 CONTRAST = {'M-P': 'M $-$ P', 'E_subj-truth': '$E_{\\mathrm{subj}}-\\mathrm{AUC}_W$',
             'abs(E_LSPO-truth)-abs(E_subj-truth)': 'abs.\\ error LSPO $-$ subj.',
-            'C0-B0': 'C0 $-$ B0', 'C0-S0': 'C0 $-$ S0', 'L3-C0': 'L3 $-$ C0', 'GroupDRO-B0': 'Group DRO $-$ ERM',
-            'LSPO-selected-B0': 'LSPO tuning $-$ B0', 'NAP-B0': 'NAP $-$ B0', 'P_k4-P_k1': 'P, $k$4 $-$ $k$1',
+            'C0-B0': 'C0 $-$ B0', 'C0-S0': 'C0 $-$ S0', 'L3-C0': 'WSPL $-$ C0', 'GroupDRO-B0': 'Group DRO $-$ B0',
+            'LSPO-selected-B0': 'LSPO tuning $-$ B0', 'NAP-B0': 'Within-diagnosis projection $-$ B0', 'P_k4-P_k1': 'P, $k$4 $-$ $k$1',
             'gap_k4-gap_k1': 'cost, $k$4 $-$ $k$1'}
 METRIC = {'within_site_AUC': ('$\\mathrm{AUC}_W$',) * 2, 'reverse_AUC': ('$\\mathrm{AUC}_R$',) * 2}
 

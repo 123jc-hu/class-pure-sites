@@ -16,8 +16,8 @@ import adhd200_replication as d
 import natural_pure_collections as natural
 from design_rule_baselines import leakage
 
-CACHE = Path('/home/cdd/datasets_cache/SRPBS_derived/T21')
-SUBJECTS = Path('/home/cdd/RSVP/ASD-fMRI2/outputs/T21/subjects.csv')
+CACHE = Path.home()/'datasets_cache/SRPBS_derived/T21'
+SUBJECTS = REPO/'outputs/T21/subjects.csv'
 OUT = REPO/'outputs/T50'
 WORKERS = 4
 LOCAL_COLS = ['FILE_ID','SITE_ID','site','label']
