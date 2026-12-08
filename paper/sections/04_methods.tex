@@ -115,7 +115,7 @@ Table~\ref{tab:aucs} lists the resulting measures. The within-site AUC is the re
 Measure & Pairs compared & Use in this study\\
 \midrule
 Within-site AUC, $\mathrm{AUC}_W$ & Case and control of the same held-out site; $\mathrm{AUC}(\mathcal{P}_{W,r})$, the cluster-specific concordance of ref.~\citenum{vanklaveren2014}, averaged over the held-out sites with equal weight & Primary measure of discrimination at new sites; reference for every internal estimate\\
-Site-reversal AUC, $\mathrm{AUC}_R$ & Case at a control-role site and control at a case-role site, $\mathrm{AUC}(\mathcal{P}_R)$; a contrast used for two genomic batches in ref.~\citenum{parker2012} & Primary measure of the site shortcut\\
+Site-reversal AUC, $\mathrm{AUC}_R$ & Case at a control-role site and control at a case-role site, $\mathrm{AUC}(\mathcal{P}_R)$; a contrast used for two genomic batches in ref.~\citenum{parker2012} and for two values of a confounder in ref.~\citenum{ferrari2020} & Primary measure of the site shortcut\\
 Seen-site AUC, $\mathrm{AUC}_S$ & Case at a case-role site and control at a control-role site, $\mathrm{AUC}(\mathcal{P}_S)$ & Target of subject-level cross-validation after class-pure training\\
 Between-site AUC, $\mathrm{AUC}_B$ & Case and control of two different held-out sites, $\mathrm{AUC}(\mathcal{P}_B)$ & Form of the target of leave-site-pair-out evaluation\\
 Pair-weighted within-site AUC, $\widetilde{\mathrm{AUC}}_W$ & All within-site pairs with equal weight, so that sites count by their numbers of pairs~\cite{vanklaveren2014} & Selection of the penalty of WSPL\\
