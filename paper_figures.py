@@ -238,7 +238,7 @@ def fig3_evaluation():
         ax.plot([i - 0.17, i + 0.17], [a, b], color=INK2, lw=0.8, zorder=4)
         mean_marker(ax, i - 0.17, a, STD, ms=6.5)
         mean_marker(ax, i + 0.17, b, BLUE, ms=6.5)
-        ax.text(i, 1.085, f'{a - b:+.2f}', ha='center', va='center', fontsize=6.8, fontweight='bold')
+        ax.text(i, 1.085, f'{a - b:+.2f}'.replace('-', '−'), ha='center', va='center', fontsize=6.8, fontweight='bold')
     ax.set_xticks(range(5), [t + ('\n$k=2$' if i < 2 else '\n$k=1$') for i, t in enumerate(TICKS)])
     ax.set_xlim(-0.5, 4.5)
     ax.set_ylim(0.2, 1.13)
@@ -258,7 +258,7 @@ def fig3_evaluation():
             e = g.estimate - g.within_site_AUC
             strip(ax, x + dx, e, col, w=0.08, s=5)
             mean_marker(ax, x + dx, e.mean(), col, ms=6.5)
-            ax.text(x, 0.745 if m == 'E_subj' else 0.665, f'{e.mean():+.2f}'.replace('-0.00', '0.00').replace('+0.00', '0.00'), ha='center', va='center', fontsize=6.3, color=col)
+            ax.text(x, 0.745 if m == 'E_subj' else 0.665, f'{e.mean():+.2f}'.replace('-0.00', '0.00').replace('+0.00', '0.00').replace('-', '−'), ha='center', va='center', fontsize=6.3, color=col)
     ax.set_xticks(xs, [f'$k={k}$' for _, k in cells])
     for x, c in ((1, 'ABIDE-I'), (3.9, 'ABIDE-II')):
         ax.text(x, -0.195, c, transform=ax.get_xaxis_transform(), ha='center', fontsize=7, color=INK2)
@@ -614,7 +614,7 @@ def figS_lambda():
         ax.bar(np.arange(7) + dx, [100 * cnt[m][x] / tot for x in lams], width=0.32, color=col, label=lab,
                zorder=3)
     ax.set_xticks(range(7), ['0', '.1', '.3', '.5', '.7', '.9', '1'])
-    ax.set_xlabel('Selected $\\lambda$ ($b=5$ cells pooled)')
+    ax.set_xlabel('Selected $\\lambda$ (four configurations)')
     ax.set_ylabel('Repeats (%)')
     ax.grid(axis='y', color=GRID, lw=0.5, zorder=0)
     ax.legend(title='inner-fold criterion', title_fontsize=6.3, loc='upper right', frameon=False, fontsize=6.3)
@@ -653,7 +653,7 @@ def figS_replication():
         ax.set_ylabel(f'{cohort}\nAUC')
         if row == 0:
             ax.legend(loc='upper right', frameon=False, fontsize=6, handlelength=2.0, borderaxespad=0.1)
-        title(ax, f"{'ad'[row]}  Cost of class purity")
+        title(ax, f"{'ad'[row]}  Class-pure and mixed")
         ax = axes[row, 1]
         ax.plot([0.2, 1], [0.2, 1], color=INK2, lw=0.6, ls=(0, (3, 2)), zorder=1)
         ax.grid(color=GRID, lw=0.5, zorder=0)
@@ -678,7 +678,7 @@ def figS_replication():
         else:
             hs.append(Line2D([], [], ls='', marker='D', color=INK2, mfc='none', ms=5, label='$k=1$ (LSPO n.a.)'))
         ax.legend(handles=hs, loc='lower right', frameon=False, fontsize=6, handletextpad=0.2, borderaxespad=0.1)
-        title(ax, f"{'be'[row]}  Bias of evaluation protocols")
+        title(ax, f"{'be'[row]}  Internal estimates")
         ax = axes[row, 2]
         chance(ax, axis='x')
         cells = sorted({(k, b, d) for (m, k, b, d, rev) in rm if m == 'L3'})
@@ -716,7 +716,7 @@ def figS_published():
         key = (r['model'], r['design'], int(r['k']), r['reverse'] == 'True')
         d[key + ('real',)].append(f(r['AUC']))
         d[key + ('pool',)].append(f(r['AUC_rev2']))
-    methods = [('LR', 'Logistic\nregression'), ('Parisot-HO', 'Parisot\n(population GCN)'), ('Kunda', 'Kunda\n(MIDA)')]
+    methods = [('LR', 'logistic\nregression'), ('Parisot-HO', 'population\ngraph network'), ('Kunda', 'MIDA\npipeline')]
     conds = [('B0', 'real', STD, -0.24, False), ('B0', 'pool', REF, 0.0, True), ('C0', 'real', BLUE, 0.24, False)]
     fig = plt.figure(figsize=(7.2, 5.1))
     gs = fig.add_gridspec(2, 2, hspace=0.62, wspace=0.3)
@@ -757,16 +757,16 @@ def figS_published():
         ax.plot([i - 0.15, i + 0.15], [a, b], color=INK2, lw=0.7, zorder=4)
         mean_marker(ax, i - 0.15, a, STD, ms=6.5)
         mean_marker(ax, i + 0.15, b, BLUE, ms=6.5)
-        ax.text(i, 1.1, f'{a - b:+.2f}', ha='center', va='top', fontsize=6.3, color=INK, fontweight='bold')
+        ax.text(i, 1.1, f'{a - b:+.2f}'.replace('-', '−'), ha='center', va='top', fontsize=6.3, color=INK, fontweight='bold')
     ax.set_xticks(range(3), [lab for _, lab in methods])
     ax.set_xlim(-0.5, 2.5)
     ax.set_ylim(0, 1.12)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_ylabel('AUC (class-pure, $k=2$)')
     title(ax, 'd  Subject-level CV and $\\mathrm{AUC}_W$')
-    h = [Line2D([], [], marker='o', ls='', color=STD, mec='white', ms=6.5, label='class-pure, reverse set not in training pool'),
+    h = [Line2D([], [], marker='o', ls='', color=STD, mec='white', ms=6.5, label='class-pure, reverse set kept out of the fit'),
          Line2D([], [], marker='o', ls='', color=REF, mfc='white', mew=1.2, ms=6.5,
-                label='class-pure, reverse set in the unlabeled pool (original transductive setting)'),
+                label='class-pure, reverse set in the fit without labels (original setting)'),
          Line2D([], [], marker='o', ls='', color=BLUE, mec='white', ms=6.5, label='two-way bridging, $b=5$'),
          Line2D([], [], color=INK, lw=0.9, label='mixed training (panel c)')]
     fig.legend(handles=h, loc='upper center', bbox_to_anchor=(0.5, 0.995), ncol=2, frameon=False, fontsize=6.6,
