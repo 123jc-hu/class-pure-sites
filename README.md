@@ -64,7 +64,7 @@ ABIDE and ADHD-200 are shared under their own data use terms (ABIDE: CC BY-NC-SA
 
 ## Published methods
 
-`published_methods.py` calls the authors' code, expected under `~/external_code`:
+`published_methods.py` contains our implementations, written after the authors' repositories: a PyTorch port of the population GCN, and TPE-MIDA with a ridge classifier. Only `published_methods_fidelity.py`, which checks them against the published accuracies, needs the repositories themselves, expected under `~/external_code`:
 
 | Method | Repository | Commit |
 |---|---|---|

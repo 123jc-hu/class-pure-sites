@@ -64,7 +64,7 @@ ABIDE 与 ADHD-200 按各自的数据使用条款共享（ABIDE 为 CC BY-NC-SA 
 
 ## 已发表方法
 
-`published_methods.py` 调用原作者的代码，默认位置 `~/external_code`：
+`published_methods.py` 是我们参照原作者仓库写的实现，包括人群图卷积网络的 PyTorch 移植，以及 TPE-MIDA 加岭分类器。只有与原文准确率核对的 `published_methods_fidelity.py` 需要这些仓库本身，默认位置 `~/external_code`：
 
 | 方法 | 仓库 | 提交 |
 |---|---|---|

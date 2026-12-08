@@ -22,7 +22,7 @@ The site effect $u_s$ collects the measurement and sampling differences of a sit
 
 \paragraph{Performance measures} For a score $f$ and a set $\mathcal{P}$ of case-control pairs, let
 \begin{equation}
-\mathrm{AUC}(\mathcal{P})=\frac{1}{|\mathcal{P}|}\sum_{(a,t)\in\mathcal{P}}\Big[\mathbb{1}(f_a>f_t)+\tfrac12\,\mathbb{1}(f_a=f_t)\Big].\label{eq:auc}
+\mathrm{AUC}(\mathcal{P})=\frac{1}{|\mathcal{P}|}\sum_{(a,t)\in\mathcal{P}}\Big[\mathbf{1}(f_a>f_t)+\tfrac12\,\mathbf{1}(f_a=f_t)\Big].\label{eq:auc}
 \end{equation}
 Let $\mathcal{S}_A$ and $\mathcal{S}_T$ be the training sites assigned the case role and the control role, respectively, in the class-pure design; these roles are fixed before any bridging participants are added, so they remain defined when bridging gives every site both classes. In Section~\ref{sec:res-partial}, the case-leaning and control-leaning sites take these roles. Let $\mathcal{S}_N$ be a set of held-out sites, not used for training, that contain both classes. Pairs are formed only from participants who were not used for training, so bridging participants are excluded, and the four measures in Table~\ref{tab:aucs} differ in the sites from which the two members of a pair are drawn:
 \begin{equation}
